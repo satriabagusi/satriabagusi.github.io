@@ -1,420 +1,1153 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Satria Bagus - Portfolio</title>
-    <link href="/assets/css/bootstrap.min.css" rel="stylesheet">
-    <link href="/assets/css/app.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.2/font/bootstrap-icons.css">
-    <link rel="shortcut icon" href="./assets/img/logo.png" type="image/x-icon">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Satria Bagus – Software Developer</title>
+    <link
+      href="https://unpkg.com/@tabler/core@latest/dist/css/tabler.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"
+    />
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Kode+Mono:wght@400..700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      .kode-mono {
+        font-family: "Kode Mono", monospace;
+        font-optical-sizing: auto;
+        font-weight: 400;
+        font-style: normal;
+      }
+
+      body,
+      html {
+        margin: 0;
+        padding: 0;
+      }
+
+      .container-fluid,
+      .container-xl,
+      .container {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "Kode Mono", monospace;
+        color: var(--tblr-text-color);
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .split-text .split-left,
+      .split-text .split-right {
+        transition: transform 0.6s ease;
+        display: inline-block;
+      }
+
+      .scrolled .split-left {
+        transform: translateX(-100vh);
+      }
+      .scrolled .split-right {
+        transform: translateX(100vh);
+      }
+      .scroll-fade-down {
+        opacity: 0;
+        transform: translateY(50px);
+        transition: all 0.6s ease;
+      }
+      .scroll-fade-down.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      html[data-theme="dark"] {
+        --tblr-bg-surface: #000000 !important;
+        --tblr-bg-card: #111111 !important;
+        --tblr-text-color: #ffffff !important;
+        --tblr-border-color: #222222 !important;
+        --tblr-muted: #bbbbbb !important;
+      }
+
+      .card {
+        background-color: var(--tblr-bg-card);
+        color: var(--tblr-text-color);
+        border-color: var(--tblr-border-color);
+      }
+
+      .bg-dark {
+        background-color: #1a191d !important;
+      }
+
+      section {
+        margin-bottom: 10vh;
+      }
+      #backToTopBtn {
+        opacity: 0;
+        transform: scale(0.8);
+        pointer-events: none;
+        transition: opacity 0.3s ease, transform 0.3s ease;
+      }
+
+      #backToTopBtn.show {
+        opacity: 1;
+        transform: scale(1);
+        pointer-events: auto;
+      }
+      footer a:hover {
+        color: #93c5fd !important;
+        text-decoration: underline;
+      }
+      #mainNavbar {
+        background-color: rgba(0, 0, 0, 0.3); /* transparent black */
+        backdrop-filter: blur(10px); /* optional blur */
+        transition: opacity 0.03s ease;
+      }
+      #mainNavbar .nav-link {
+        font-size: 1rem;
+      }
+      #heroNav a {
+        font-family: "Kode Mono", monospace;
+        color: #ccc;
+        font-size: 0.9rem;
+        transition: color 0.3s ease;
+      }
+      #heroNav a:hover {
+        color: #fff;
+        text-decoration: underline;
+      }
+      #heroNav a::before {
+        content: attr(data-index);
+        color: #555;
+        font-size: 0.75rem;
+        position: absolute;
+        top: -1rem;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      #heroNav a.active {
+        color: #5eead4; /* Tailwind cyan-300 */
+      }
+      .carousel-inner img {
+        height: 60vh;
+        object-fit: cover;
+      }
+      .accordion-item {
+        border: 2px solid #333 !important;
+        border-radius: 0.5rem;
+        background-color: #111;
+        margin-bottom: 1rem;
+      }
+
+      .accordion-button {
+        font-weight: bold;
+        color: #fff !important;
+        background-color: transparent;
+        transition: background-color 0.3s ease;
+        position: relative;
+        padding-left: 2.5rem;
+      }
+
+      .accordion-button::after {
+        display: none !important;
+      }
+
+      .accordion-button::before {
+        content: "+";
+        position: absolute;
+        left: 1.25rem;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 1.25rem;
+        color: #ccc;
+        transition: transform 0.3s ease, color 0.3s ease;
+      }
+
+      .accordion-button:not(.collapsed)::before {
+        content: "–";
+        color: #fff;
+      }
+
+      .accordion-body {
+        color: #bbb;
+        background-color: #000;
+        border-top: 1px solid #333;
+        border-radius: 0 0 0.5rem 0.5rem;
+        padding: 1rem 1.5rem;
+      }
+
+      .accordion .badge {
+        margin-right: 0.5rem;
+        margin-top: 0.5rem;
+      }
+      #stars-canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+
+      /* Pastikan semua konten berada di atas background */
+      body > *:not(#stars-canvas) {
+        position: relative;
+        z-index: 1;
+      }
+
+      #space-flock {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        overflow: hidden;
+      }
+
+      .spaceship {
+        position: absolute;
+        width: 50px;
+        opacity: 0.8;
+        transition: transform 5s linear, opacity 1s ease-in;
+      }
+    </style>
   </head>
-  <body>
-    <nav class="navbar navbar-expand-lg sticky-top bg-white shadow-sm">
-        <div class="container-fluid">
-          <a class="navbar-brand" href="#">
-            <img class="img-fluid" width="50px" src="./assets/img/logo.png" alt="">
-          </a>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-          </button>
-          <div class="collapse navbar-collapse" id="navbarSupportedContent">
-              <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-                <li class="nav-item">
-                  <a class="nav-link" aria-current="page" href="#home">Home</a>
-                </li>
-                <li class="nav-item">
-                  <a class="nav-link" aria-current="page" href="#experience">Experience</a>
-                </li>
-                <li class="nav-item">
-                  <a class="nav-link" aria-current="page" href="#portfolio">Portfolio</a>
-                </li>
-                <li class="nav-item">
-                  <a class="nav-link" aria-current="page" href="#contact">Contact</a>
-                </li>
-              </ul>
-
-          </div>
-        </div>
+  <body class="w-100 d-flex flex-column min-vh-100 bg-dark">
+    <canvas id="stars-canvas"></canvas>
+    <div id="space-flock"></div>
+    <header
+      id="mainNavbar"
+      class="position-fixed w-100 py-3"
+      style="z-index: 1000; display: none"
+    >
+      <nav class="d-flex justify-content-center">
+        <ul class="nav nav-pills gap-3">
+          <li class="nav-item">
+            <a class="nav-link text-white fw-semibold" href="#hero">/. home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white fw-semibold" href="#expertise"
+              >/. expertise</a
+            >
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white fw-semibold" href="#portfolio"
+              >/. portfolio</a
+            >
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white fw-semibold" href="#experience"
+              >/. experience</a
+            >
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white fw-semibold" href="#contact"
+              >/. contact</a
+            >
+          </li>
+        </ul>
       </nav>
+    </header>
 
-      <!-- Section About -->
-      <section id="home" class="mt-5 mb-5 pt-lg-5 container-fluid" ">
-        <div class="row justify-content-center">
-          <div class="col-12 col-md-4 col-lg-4 col-xl-4 col-xxl-4">
-            <div class="ps-4 ms-4">
-              <p class="">
-                <p class="fw-bold">
-                  Hi, I'm Satria Bagus (Satria)
-                </p>
-                  I'm an Software Developer based on Indramayu, West Java. Experienced on Backend (Laravel & NodeJS). I love code, and I'm happy when <span style="color: rgb(88,99,248);" class=" fw-bold">solve a problem</span> with a code
+    <section
+      id="hero"
+      class="position-relative d-flex flex-column align-items-center justify-content-center min-vh-100 overflow-hidden"
+    >
+      <nav
+        id="heroNav"
+        class="position-absolute top-0 mt-4 w-100 d-flex justify-content-center gap-4"
+      >
+        <a href="#hero" class="text-white text-decoration-none">/. home</a>
+        <a href="#expertise" class="text-white text-decoration-none"
+          >/. expertise</a
+        >
+        <a href="#portfolio" class="text-white text-decoration-none"
+          >/. portfolio</a
+        >
+        <a href="#experience" class="text-white text-decoration-none"
+          >/. experience</a
+        >
+        <a href="#contact" class="text-white text-decoration-none"
+          >/. contact</a
+        >
+      </nav>
+      <div class="text-center">
+        <h1 class="display-1 fw-bold split-text">
+          <span class="split-left d-inline-block">Hi, I'm</span>
+          <span class="split-right d-inline-block">Satria Bagus</span>
+        </h1>
+        <p class="lead mt-4 fs-3 scroll-fade-down visible">
+          Software Developer • IoT System Integrator
+        </p>
+      </div>
+    </section>
+
+    <section
+      class="container-sm py-5 mb-5"
+      id="expertise"
+      style="min-height: 80vh"
+    >
+      <h2 class="text-center mb-4">Expertise</h2>
+      <div class="row g-4" data-aos="fade-up">
+        <div class="col-md-6" data-aos="fade-up" data-aos-delay="200">
+          <div class="card h-100">
+            <div class="card-body text-center">
+              <i class="ti ti-server text-primary" style="font-size: 2rem"></i>
+              <h5 class="mt-2">Software Dev</h5>
+              <p class="text-muted">
+                Laravel, Node.js, REST API, MySQL, Oracle, Livewire, VB.Net
               </p>
             </div>
           </div>
-          <div class="col-12 col-md-4 col-lg-4 col-xl-4 col-xxl-4">
-            <img class="img-fluid d-flex m-auto" width="200px" src="assets/img/profile.png" alt="">
-          </div>
-          <div class="d-none d-lg-block col-md-4 col-lg-4 col-xl-4 col-xxl-4">
-            <img class="img-fluid d-flex m-auto mt-5" width="200px" src="/assets/img/code-vector.png" alt="">
+        </div>
+        <div class="col-md-6" data-aos="fade-up" data-aos-delay="200">
+          <div class="card h-100">
+            <div class="card-body text-center">
+              <i
+                class="ti ti-device-mobile text-success"
+                style="font-size: 2rem"
+              ></i>
+              <h5 class="mt-2">Mobile Dev</h5>
+              <p class="text-muted">React Native for Android/iOS</p>
+            </div>
           </div>
         </div>
-
-      </section>
-      <div class="row justify-content-center">
-        <div class="col-10">
-          <hr>
+        <div class="col-md-6" data-aos="fade-up" data-aos-delay="200">
+          <div class="card h-100">
+            <div class="card-body text-center">
+              <i class="ti ti-cpu text-danger" style="font-size: 2rem"></i>
+              <h5 class="mt-2">IoT Systems</h5>
+              <p class="text-muted">Arduino, ESP32, sensor monitoring</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6" data-aos="fade-up" data-aos-delay="200">
+          <div class="card h-100">
+            <div class="card-body text-center">
+              <i
+                class="ti ti-settings text-warning"
+                style="font-size: 2rem"
+              ></i>
+              <h5 class="mt-2">DevOps</h5>
+              <p class="text-muted">Docker, Linux server</p>
+            </div>
+          </div>
         </div>
       </div>
+    </section>
 
-      <!-- Portfolio Summarize Section -->
-      <section id="experience" class="container-fluid mt-5 mb-5">
-        <h4 class="display-6 text-center mb-4">Experience</h4>
-        <div class="row justify-content-center">
-          <div class="col-11 col-lg-8">
-            <div class="accordion" id="accordionExample">
-              <div class="accordion-item">
-                <h2 class="accordion-header" id="headingOne">
-                  <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
-                    CV. Cipta Artha
-                  </button>
-                </h2>
-                <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
-                  <div class="accordion-body text-wrap">
-                    <p class="text-muted small">Software Developer (Jun 2021 - Present)</p>
-                    <p class="text-muted small">CV. Cipta Artha is a contractor company engaged in Information Technology, Electrical, Mechanical, and Civil.</p>
-                    <br>
-                    <p class="text-muted small">Job Description :</p>
-                    <ol class="text-muted small">
-                      <li>Develop Web Apps for Management Access System integrated with Microcontroller (IoT Based) for Fuel Terminal PT. Pertamina Ujung Berung Bandung</li>
-                      <li>Config Server and Network for Access System to Integrate with Management Access System Web Apps</li>
-                    </ol>
-                  </div>
+    <!-- Showcase projects (SIMANIS, Open Data, etc.) inserted here -->
+    <section id="portfolio" class="container-sm py-5 mb-5">
+      <h2 class="text-center mb-4">My Portfolio</h2>
+      <div class="row g-4" data-aos="fade-up">
+        <div class="col-md-6">
+          <div class="card h-100">
+            <!-- Carousel Gallery -->
+            <div
+              id="carouselSimanis"
+              class="carousel slide"
+              data-bs-ride="carousel"
+            >
+              <div class="carousel-inner rounded-top">
+                <div class="carousel-item active">
+                  <img
+                    src="/assets/img/portfolio/rn/simanis/1.jpg"
+                    class="d-block w-100"
+                    alt="1"
+                  />
+                </div>
+                <div class="carousel-item">
+                  <img
+                    src="/assets/img/portfolio/rn/simanis/2.jpg"
+                    class="d-block w-100"
+                    alt="2"
+                  />
+                </div>
+                <div class="carousel-item">
+                  <img
+                    src="/assets/img/portfolio/rn/simanis/3.jpg"
+                    class="d-block w-100"
+                    alt="3"
+                  />
+                </div>
+                <div class="carousel-item">
+                  <img
+                    src="/assets/img/portfolio/rn/simanis/4.jpg"
+                    class="d-block w-100"
+                    alt="4"
+                  />
                 </div>
               </div>
-              <div class="accordion-item">
-                <h2 class="accordion-header" id="headingTwo">
-                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
-                    Groove Creative
-                  </button>
-                </h2>
-                <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#accordionExample">
-                  <div class="accordion-body">
-                    <p class="text-muted small">Web Developer (Dec 2020 - May 2021)</p>
-                    <p class="text-muted small">Groove Creative Production is a company engaged in the advertising industry, general trading, and suppliers. Which serves companies engaged in industry, all industrial needs on a large, medium and small scale or procurement of raw materials. Groove Creative Production serves to make and repair advertising and fabrication parts engaged in the advertising and branding industry</p>
-                    <br>
-                    <p class="text-muted small">Job Description :</p>
-                    <ol class="text-muted small">
-                      <li>Develop a marketplace website for the bazaar of Safety Festival 2021 PT. Pertamina Kilang Internasional Balongan</li>
-                      <li>Develop Website Apps to manage Project and Finance on Groove Creative</li>
-                      <li>Build small capability server for local and fixing network</li>
-                    </ol>
-                  </div>
-                </div>
+              <button
+                class="carousel-control-prev"
+                type="button"
+                data-bs-target="#carouselSimanis"
+                data-bs-slide="prev"
+              >
+                <span class="carousel-control-prev-icon"></span>
+              </button>
+              <button
+                class="carousel-control-next"
+                type="button"
+                data-bs-target="#carouselSimanis"
+                data-bs-slide="next"
+              >
+                <span class="carousel-control-next-icon"></span>
+              </button>
+            </div>
+
+            <!-- Deskripsi -->
+            <div class="card-body">
+              <h5 class="card-title">SIMANIS – React Native</h5>
+              <p class="card-text">
+                Mobile app for Muara Enim Education Department. Includes
+                e-learning, classroom tools, and news updates.
+              </p>
+              <div>
+                <span class="badge bg-azure text-azure-fg">Mobile Apps</span>
               </div>
             </div>
           </div>
         </div>
-      </section>
+        <div class="col-md-6">
+          <div class="card h-100">
+            <!-- Carousel -->
+            <div
+              id="carouselCimahi"
+              class="carousel slide"
+              data-bs-ride="carousel"
+            >
+              <div class="carousel-inner rounded-top">
+                <div class="carousel-item active">
+                  <img
+                    src="/assets/img/portfolio/rn/cimahi/1.jpg"
+                    class="d-block w-100"
+                    alt="1"
+                  />
+                </div>
+                <div class="carousel-item">
+                  <img
+                    src="/assets/img/portfolio/rn/cimahi/2.jpg"
+                    class="d-block w-100"
+                    alt="2"
+                  />
+                </div>
+                <div class="carousel-item">
+                  <img
+                    src="/assets/img/portfolio/rn/cimahi/3.jpg"
+                    class="d-block w-100"
+                    alt="3"
+                  />
+                </div>
+                <div class="carousel-item">
+                  <img
+                    src="/assets/img/portfolio/rn/cimahi/4.jpg"
+                    class="d-block w-100"
+                    alt="4"
+                  />
+                </div>
+                <div class="carousel-item">
+                  <img
+                    src="/assets/img/portfolio/rn/cimahi/5.jpg"
+                    class="d-block w-100"
+                    alt="5"
+                  />
+                </div>
+                <div class="carousel-item">
+                  <img
+                    src="/assets/img/portfolio/rn/cimahi/6.jpg"
+                    class="d-block w-100"
+                    alt="6"
+                  />
+                </div>
+              </div>
+              <button
+                class="carousel-control-prev"
+                type="button"
+                data-bs-target="#carouselCimahi"
+                data-bs-slide="prev"
+              >
+                <span class="carousel-control-prev-icon"></span>
+              </button>
+              <button
+                class="carousel-control-next"
+                type="button"
+                data-bs-target="#carouselCimahi"
+                data-bs-slide="next"
+              >
+                <span class="carousel-control-next-icon"></span>
+              </button>
+            </div>
 
-      <div class="row justify-content-center">
-        <div class="col-10">
-          <hr>
+            <!-- Deskripsi -->
+            <div class="card-body">
+              <h5 class="card-title">Cimahi Open Data – Mobile & API</h5>
+              <p class="card-text">
+                Mobile + API platform to publish open datasets from government
+                to public. Supports transparency and citizen engagement.
+              </p>
+              <div>
+                <span class="badge bg-azure text-azure-fg">Mobile Apps</span>
+                <span class="badge bg-red text-red-fg">Rest API</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="card h-100">
+            <div
+              id="carouselBazokaaa"
+              class="carousel slide"
+              data-bs-ride="carousel"
+            >
+              <div class="carousel-inner rounded-top">
+                <div class="carousel-item active">
+                  <img
+                    src="/assets/img/portfolio/bazooka/1.png"
+                    class="d-block w-100"
+                    alt="1"
+                  />
+                </div>
+                <div class="carousel-item">
+                  <img
+                    src="/assets/img/portfolio/bazooka/2.png"
+                    class="d-block w-100"
+                    alt="2"
+                  />
+                </div>
+                <div class="carousel-item">
+                  <img
+                    src="/assets/img/portfolio/bazooka/3.png"
+                    class="d-block w-100"
+                    alt="3"
+                  />
+                </div>
+                <div class="carousel-item">
+                  <img
+                    src="/assets/img/portfolio/bazooka/4.png"
+                    class="d-block w-100"
+                    alt="4"
+                  />
+                </div>
+                <div class="carousel-item">
+                  <img
+                    src="/assets/img/portfolio/bazooka/5.png"
+                    class="d-block w-100"
+                    alt="5"
+                  />
+                </div>
+                <div class="carousel-item">
+                  <img
+                    src="/assets/img/portfolio/bazooka/6.png"
+                    class="d-block w-100"
+                    alt="6"
+                  />
+                </div>
+                <div class="carousel-item">
+                  <img
+                    src="/assets/img/portfolio/bazooka/7.png"
+                    class="d-block w-100"
+                    alt="6"
+                  />
+                </div>
+                <div class="carousel-item">
+                  <img
+                    src="/assets/img/portfolio/bazooka/8.png"
+                    class="d-block w-100"
+                    alt="6"
+                  />
+                </div>
+              </div>
+              <button
+                class="carousel-control-prev"
+                type="button"
+                data-bs-target="#carouselBazokaaa"
+                data-bs-slide="prev"
+              >
+                <span class="carousel-control-prev-icon"></span>
+              </button>
+              <button
+                class="carousel-control-next"
+                type="button"
+                data-bs-target="#carouselBazokaaa"
+                data-bs-slide="next"
+              >
+                <span class="carousel-control-next-icon"></span>
+              </button>
+            </div>
+            <div class="card-body">
+              <h5 class="card-title">Marketplace – Safety Festival</h5>
+              <p class="card-text">
+                Developed marketplace for Safety Festival 2021 PT. Pertamina.
+                Feature product listing, checkout, and dashboard admin.
+              </p>
+
+              <div>
+                <span class="badge bg-red text-red-fg">Laravel</span>
+                <span class="badge bg-yellow text-yellow-fg">jQuery</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="card h-100">
+            <div
+              id="carouselHres"
+              class="carousel slide"
+              data-bs-ride="carousel"
+            >
+              <div class="carousel-inner rounded-top">
+                <div class="carousel-item active">
+                  <img
+                    src="/assets/img/portfolio/hres/1.png"
+                    class="d-block w-100"
+                    alt="1"
+                  />
+                </div>
+                <div class="carousel-item">
+                  <img
+                    src="/assets/img/portfolio/hres/2.png"
+                    class="d-block w-100"
+                    alt="2"
+                  />
+                </div>
+                <div class="carousel-item">
+                  <img
+                    src="/assets/img/portfolio/hres/3.png"
+                    class="d-block w-100"
+                    alt="3"
+                  />
+                </div>
+                <div class="carousel-item">
+                  <img
+                    src="/assets/img/portfolio/hres/4.png"
+                    class="d-block w-100"
+                    alt="4"
+                  />
+                </div>
+              </div>
+              <button
+                class="carousel-control-prev"
+                type="button"
+                data-bs-target="#carouselHres"
+                data-bs-slide="prev"
+              >
+                <span class="carousel-control-prev-icon"></span>
+              </button>
+              <button
+                class="carousel-control-next"
+                type="button"
+                data-bs-target="#carouselHres"
+                data-bs-slide="next"
+              >
+                <span class="carousel-control-next-icon"></span>
+              </button>
+            </div>
+            <div class="card-body">
+              <h5 class="card-title">HRES – HSSE Review Employee System</h5>
+              <p class="card-text">
+                Developed web-based application for HSSE review and evaluation for contractor employees
+                at PT. Kilang Pertamina Balikpapan
+              </p>
+
+              <div>
+                <span class="badge bg-red text-red-fg">Laravel</span>
+                <span class="badge bg-pink text-pink-fg">Livewire</span>
+                <span class="badge bg-indigo text-indigo-fg">Javascript</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Experience timeline or accordion inserted here -->
+    <section id="experience" class="container-sm py-3">
+      <h2 class="text-center mb-4">Professional Experience</h2>
+      <div class="accordion" id="experienceAccordion" data-aos="fade-up">
+        <!-- CV. Prospetiva Karya -->
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="exp1">
+            <button
+              class="accordion-button text-white"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#expCollapse1"
+              aria-expanded="true"
+              aria-controls="expCollapse1"
+            >
+              CV. Prospetiva Karya – Software Developer & IT Support (Aug 2024 –
+              Nov 2024)
+            </button>
+          </h2>
+          <div
+            id="expCollapse1"
+            class="accordion-collapse collapse show"
+            aria-labelledby="exp1"
+            data-bs-parent="#experienceAccordion"
+          >
+            <div class="accordion-body text-white-50">
+              <ul>
+                <li>
+                  Developed IoT-based access management system for PT. Pertamina
+                  Tasikmalaya.
+                </li>
+                <li>
+                  Setup server and netportfolio integration using static IP
+                  addressing.
+                </li>
+              </ul>
+              <p><strong>Tech Stack:</strong></p>
+              <span class="badge bg-secondary text-secondary-fg">Laravel</span>
+              <span class="badge bg-dark text-dark-fg">ESP32</span>
+              <span class="badge bg-pink text-pink-fg">Livewire</span>
+              <span class="badge bg-warning text-warning-fg"
+                >Netportfolioing</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- Humane Studio -->
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="exp2">
+            <button
+              class="accordion-button collapsed text-white"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#expCollapse2"
+              aria-expanded="false"
+              aria-controls="expCollapse2"
+            >
+              Humane Studio – Web Developer (Sep 2023 – Oct 2024)
+            </button>
+          </h2>
+          <div
+            id="expCollapse2"
+            class="accordion-collapse collapse"
+            aria-labelledby="exp2"
+            data-bs-parent="#experienceAccordion"
+          >
+            <div class="accordion-body text-white-50">
+              <ul>
+                <li>
+                  Developed and maintained multiple client websites using
+                  WordPress.
+                </li>
+                <li>
+                  Translated Figma designs into responsive HTML/CSS layouts.
+                </li>
+                <li>
+                  Optimized website content structure, media, and performance
+                  for enhanced user experience and SEO.
+                </li>
+                <li>
+                  Performed regular maintenance and troubleshooting for existing
+                  websites.
+                </li>
+              </ul>
+              <p><strong>Tech Stack:</strong></p>
+              <span class="badge bg-yellow text-yellow-fg">PHP</span>
+              <span class="badge bg-blue text-blue-fg">WordPress</span>
+              <span class="badge bg-teal text-teal-fg">HTML</span>
+              <span class="badge bg-azure text-azure-fg">CSS</span>
+              <span class="badge bg-dark text-dark-fg">Figma</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- PT. 360 Teknologi Indonesia -->
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="exp3">
+            <button
+              class="accordion-button collapsed text-white"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#expCollapse3"
+              aria-expanded="false"
+              aria-controls="expCollapse3"
+            >
+              PT. 360 Teknologi Indonesia – Software Developer (Nov 2023 – Apr
+              2024)
+            </button>
+          </h2>
+          <div
+            id="expCollapse3"
+            class="accordion-collapse collapse"
+            aria-labelledby="exp3"
+            data-bs-parent="#experienceAccordion"
+          >
+            <div class="accordion-body text-white-50">
+              <ul>
+                <li>
+                  Assisted client (PT. Indomarco Prismatama) in migrating
+                  desktop-based systems to web-based applications
+                </li>
+                <li>
+                  Migrated legacy VB.NET applications to Laravel web
+                  frameportfolio
+                </li>
+                <li>
+                  Translated and optimized SQL queries from OracleDB to MySQL
+                </li>
+                <li>
+                  Refactored backend logic and improved performance of
+                  Laravel-based systems
+                </li>
+              </ul>
+              <p><strong>Tech Stack:</strong></p>
+              <span class="badge bg-pink text-pink-fg">Laravel</span>
+              <span class="badge bg-indigo text-indigo-fg">VB.NET</span>
+              <span class="badge bg-azure text-azure-fg">MySQL</span>
+              <span class="badge bg-dark text-dark-fg">OracleDB</span>
+              <span class="badge bg-teal text-teal-fg">Query Optimization</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CV. Cipta Artha -->
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="exp4">
+            <button
+              class="accordion-button collapsed text-white"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#expCollapse4"
+              aria-expanded="false"
+              aria-controls="expCollapse4"
+            >
+              CV. Cipta Artha – Software Developer & IT Support (Jun 2021 – Mar
+              2023)
+            </button>
+          </h2>
+          <div
+            id="expCollapse4"
+            class="accordion-collapse collapse"
+            aria-labelledby="exp4"
+            data-bs-parent="#experienceAccordion"
+          >
+            <div class="accordion-body text-white-50">
+              <ul>
+                <li>
+                  Developed and maintained web-based applications for various
+                  clients.
+                </li>
+                <li>
+                  Integrated IoT devices with web applications for real-time
+                  monitoring and control.
+                </li>
+                <li>
+                  Provided IT support and system integration for clients in
+                  Bandung area.
+                </li>
+              </ul>
+              <p><strong>Tech Stack:</strong></p>
+              <span class="badge bg-pink text-pink-fg">Laravel</span>
+              <span class="badge bg-teal text-teal-fg">Arduino</span>
+              <span class="badge bg-dark text-dark-fg">ESP32</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- PT. Swamedia Informatika -->
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="exp5">
+            <button
+              class="accordion-button collapsed text-white"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#expCollapse5"
+              aria-expanded="false"
+              aria-controls="expCollapse5"
+            >
+              PT. Swamedia Informatika – PHP Developer (Frontend) (Jun 2022 –
+              Sep 2022)
+            </button>
+          </h2>
+          <div
+            id="expCollapse5"
+            class="accordion-collapse collapse"
+            aria-labelledby="exp5"
+            data-bs-parent="#experienceAccordion"
+          >
+            <div class="accordion-body text-white-50">
+              <ul>
+                <li>
+                  Created & deployed frontend career module for HR management
+                  system in internal software of Swamedia.
+                </li>
+              </ul>
+              <p><strong>Tech Stack:</strong></p>
+              <span class="badge bg-secondary text-secondary-fg">PHP</span>
+              <span class="badge bg-info text-info-fg">Bootstrap</span>
+              <span class="badge bg-success text-success-fg">jQuery</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Groove Creative -->
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="exp6">
+            <button
+              class="accordion-button collapsed text-white"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#expCollapse6"
+              aria-expanded="false"
+              aria-controls="expCollapse6"
+            >
+              Groove Creative – Web Developer (Dec 2020 – May 2021)
+            </button>
+          </h2>
+          <div
+            id="expCollapse6"
+            class="accordion-collapse collapse"
+            aria-labelledby="exp6"
+            data-bs-parent="#experienceAccordion"
+          >
+            <div class="accordion-body text-white-50">
+              <ul>
+                <li>
+                  Developed project management dashboard for Groove Creative
+                  clients.
+                </li>
+                <li>
+                  Implemented features for team collaboration, task tracking,
+                  and project budgeting.
+                </li>
+              </ul>
+              <p><strong>Tech Stack:</strong></p>
+              <span class="badge bg-secondary text-secondary-fg">Laravel</span>
+              <span class="badge bg-pink text-pink-fg">Livewire</span>
+              <span class="badge bg-warning text-warning-fg">Bootstrap</span>
+            </div>
+          </div>
         </div>
       </div>
+    </section>
 
-      <!-- Portfolio Showcase -->
-      <section id="portfolio" class="container-fluid mt-5">
-        <h4 class="display-6 mt-5 text-center">Portfolio</h4>
+    <footer class="footer bg-black text-white border-top border-secondary pt-5">
+      <section id="contact-cta" class="py-5">
+        <div class="container-xl">
+          <div class="row align-items-center">
+            <div class="col-lg-7 px-4" data-aos="fade-up">
+              <h2 class="fw-bold display-5 mb-3">
+                Available for select<br />freelance opportunities
+              </h2>
+              <p class="fs-5 text-muted mb-4">
+                Have an exciting project you need help with?<br />
+                Send me an email or contact me via instant message.
+              </p>
 
-        <!-- <div class="row justify-content-center mt-5 mb-5">
-          <div class="col-lg-4 col-sm-6 col-12 order-2 order-sm-1 order-md-1 order-lg-1 order-md-1 order-xl-1 order-xxl-1">
-            <p class="fw-bold">Move POS (Point of Sales)</p>
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Distinctio, sunt debitis? Adipisci recusandae beatae magnam dignissimos accusamus ea quam enim.</p>
-          </div>
-          <div class="col-lg-4 col-sm-6 col-12 order-1 order-sm-1 order-md-2 order-lg-2 order-md-2 order-xl-2 order-xxl-2">
-            <div id="carousel1" class="carousel slide mb-2" data-bs-ride="carousel">
-              <div class="carousel-inner">
-                <div class="carousel-item active">
-                  <img src="./assets/img/portfolio/rn/simanis/1.jpg" class="d-block w-100" alt="...">
-                </div>
-                <div class="carousel-item">
-                  <img src="./assets/img/portfolio/rn/simanis/2.jpg" class="d-block w-100" alt="...">
-                </div>
-                <div class="carousel-item">
-                  <img src="./assets/img/portfolio/rn/simanis/3.jpg" class="d-block w-100" alt="...">
-                </div>
-                <div class="carousel-item">
-                  <img src="./assets/img/portfolio/rn/simanis/4.jpg" class="d-block w-100" alt="...">
-                </div>
-                <div class="carousel-item">
-                  <img src="./assets/img/portfolio/rn/simanis/5.jpg" class="d-block w-100" alt="...">
-                </div>
-                <div class="carousel-item">
-                  <img src="./assets/img/portfolio/rn/simanis/6.jpg" class="d-block w-100" alt="...">
-                </div>
-                <div class="carousel-item">
-                  <img src="./assets/img/portfolio/rn/simanis/7.jpg" class="d-block w-100" alt="...">
-                </div>
-                <div class="carousel-item">
-                  <img src="./assets/img/portfolio/rn/simanis/8.jpg" class="d-block w-100" alt="...">
-                </div>
-              </div>
-              <button class="carousel-control-prev" type="button" data-bs-target="#carousel1" data-bs-slide="prev">
-                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                <span class="visually-hidden">Previous</span>
-              </button>
-              <button class="carousel-control-next" type="button" data-bs-target="#carousel1" data-bs-slide="next">
-                <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                <span class="visually-hidden">Next</span>
-              </button>
+              <p class="fs-4 mb-4">
+                <a
+                  href="mailto:satria.bagus18@gmail.com"
+                  class="fw-bold text-decoration-none"
+                  style="color: #7dd3fc"
+                >
+                  satria.bagus18@gmail.com
+                </a>
+              </p>
+
+              <ul class="list-unstyled fs-5">
+                <li class="mb-2">
+                  <i class="ti ti-brand-linkedin me-2"></i>
+                  <a
+                    href="https://linkedin.com/in/satriabagus"
+                    target="_blank"
+                    class="text-white text-decoration-none"
+                    >LinkedIn</a
+                  >
+                </li>
+                <li class="mb-2">
+                  <i class="ti ti-brand-instagram me-2"></i>
+                  <a
+                    href="https://instagram.com/satriabagus_"
+                    target="_blank"
+                    class="text-white text-decoration-none"
+                    >Instagram</a
+                  >
+                </li>
+                <li class="mb-2">
+                  <i class="ti ti-brand-github me-2"></i>
+                  <a
+                    href="https://github.com/satriabagusi"
+                    target="_blank"
+                    class="text-white text-decoration-none"
+                    >GitHub</a
+                  >
+                </li>
+              </ul>
             </div>
           </div>
         </div>
-
-        <div class="d-block d-sm-none d-md-none d-lg-none d-xl-none d-xxl-none">
-          <hr>
-        </div>
-
-        <div class="row justify-content-center mt-5 mb-5">
-          <div class="col-lg-4 col-sm-6 col-12 order-sm-1 order-md-1 order-lg-1 order-md-1 order-xl-1 order-xxl-1">
-            <div id="carousel2" class="carousel slide mb-2" data-bs-ride="carousel">
-              <div class="carousel-inner">
-                <div class="carousel-item active">
-                  <img src="./assets/img/portfolio/rn/cimahi/1.jpg" class="d-block w-100" alt="...">
-                </div>
-                <div class="carousel-item">
-                  <img src="./assets/img/portfolio/rn/cimahi/2.jpg" class="d-block w-100" alt="...">
-                </div>
-                <div class="carousel-item">
-                  <img src="./assets/img/portfolio/rn/cimahi/3.jpg" class="d-block w-100" alt="...">
-                </div>
-                <div class="carousel-item">
-                  <img src="./assets/img/portfolio/rn/cimahi/4.jpg" class="d-block w-100" alt="...">
-                </div>
-                <div class="carousel-item">
-                  <img src="./assets/img/portfolio/rn/cimahi/5.jpg" class="d-block w-100" alt="...">
-                </div>
-                <div class="carousel-item">
-                  <img src="./assets/img/portfolio/rn/cimahi/6.jpg" class="d-block w-100" alt="...">
-                </div>
-              </div>
-              <button class="carousel-control-prev" type="button" data-bs-target="#carousel2" data-bs-slide="prev">
-                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                <span class="visually-hidden">Previous</span>
-              </button>
-              <button class="carousel-control-next" type="button" data-bs-target="#carousel2" data-bs-slide="next">
-                <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                <span class="visually-hidden">Next</span>
-              </button>
-            </div>
-          </div>
-          <div class="col-lg-4 col-sm-6 col-12 order-sm-1 order-md-2 order-lg-2 order-md-2 order-xl-2 order-xxl-2">
-            <p class="fw-bold">Cimahi Open Data Mobile Apps - React Native</p>
-            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Omnis, cumque dignissimos eum quia vitae deleniti facilis voluptatem expedita aliquam fuga suscipit perspiciatis in eius aperiam corrupti nulla ipsam tempora quidem tempore veniam totam tenetur. Corrupti assumenda vel unde minus architecto.</p>
-          </div>
-        </div> -->
-
-        <div class="row justify-content-center mt-5 mb-5">
-          <div class="col-lg-4 col-sm-6 col-12 order-2 order-sm-1 order-md-1 order-lg-1 order-md-1 order-xl-1 order-xxl-1">
-            <p class="fw-bold">Sistem Manajemen dan Informasi Sekolah (Simanis) Muara Enim - React Native</p>
-            <p>SIMANIS is an Mobile Apps build using React Native, this mobile Apps made for Education Authorities Muara Enim South Sumatra to manage and inform about school like E-Learning, Classroom, and the other</p>
-          </div>
-          <div class="col-lg-4 col-sm-6 col-12 order-1 order-sm-1 order-md-2 order-lg-2 order-md-2 order-xl-2 order-xxl-2">
-            <div id="carousel3" class="carousel slide mb-2" data-bs-ride="carousel">
-              <div class="carousel-inner">
-                <div class="carousel-item active">
-                  <img src="./assets/img/portfolio/rn/simanis/1.jpg" class="d-block w-100" alt="...">
-                </div>
-                <div class="carousel-item">
-                  <img src="./assets/img/portfolio/rn/simanis/2.jpg" class="d-block w-100" alt="...">
-                </div>
-                <div class="carousel-item">
-                  <img src="./assets/img/portfolio/rn/simanis/3.jpg" class="d-block w-100" alt="...">
-                </div>
-                <div class="carousel-item">
-                  <img src="./assets/img/portfolio/rn/simanis/4.jpg" class="d-block w-100" alt="...">
-                </div>
-                <div class="carousel-item">
-                  <img src="./assets/img/portfolio/rn/simanis/5.jpg" class="d-block w-100" alt="...">
-                </div>
-                <div class="carousel-item">
-                  <img src="./assets/img/portfolio/rn/simanis/6.jpg" class="d-block w-100" alt="...">
-                </div>
-                <div class="carousel-item">
-                  <img src="./assets/img/portfolio/rn/simanis/7.jpg" class="d-block w-100" alt="...">
-                </div>
-                <div class="carousel-item">
-                  <img src="./assets/img/portfolio/rn/simanis/8.jpg" class="d-block w-100" alt="...">
-                </div>
-              </div>
-              <button class="carousel-control-prev" type="button" data-bs-target="#carousel3" data-bs-slide="prev">
-                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                <span class="visually-hidden">Previous</span>
-              </button>
-              <button class="carousel-control-next" type="button" data-bs-target="#carousel3" data-bs-slide="next">
-                <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                <span class="visually-hidden">Next</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div class="d-block d-sm-none d-md-none d-lg-none d-xl-none d-xxl-none">
-          <hr>
-        </div>
-
-        <div class="row justify-content-center mt-5 mb-5">
-          <div class="col-lg-4 col-sm-6 col-12 order-sm-1 order-md-1 order-lg-1 order-md-1 order-xl-1 order-xxl-1">
-            <div id="carousel4" class="carousel slide mb-2" data-bs-ride="carousel">
-              <div class="carousel-inner">
-                <div class="carousel-item active">
-                  <img src="./assets/img/portfolio/rn/cimahi/1.jpg" class="d-block w-100" alt="...">
-                </div>
-                <div class="carousel-item">
-                  <img src="./assets/img/portfolio/rn/cimahi/2.jpg" class="d-block w-100" alt="...">
-                </div>
-                <div class="carousel-item">
-                  <img src="./assets/img/portfolio/rn/cimahi/3.jpg" class="d-block w-100" alt="...">
-                </div>
-                <div class="carousel-item">
-                  <img src="./assets/img/portfolio/rn/cimahi/4.jpg" class="d-block w-100" alt="...">
-                </div>
-                <div class="carousel-item">
-                  <img src="./assets/img/portfolio/rn/cimahi/5.jpg" class="d-block w-100" alt="...">
-                </div>
-                <div class="carousel-item">
-                  <img src="./assets/img/portfolio/rn/cimahi/6.jpg" class="d-block w-100" alt="...">
-                </div>
-              </div>
-              <button class="carousel-control-prev" type="button" data-bs-target="#carousel4" data-bs-slide="prev">
-                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                <span class="visually-hidden">Previous</span>
-              </button>
-              <button class="carousel-control-next" type="button" data-bs-target="#carousel4" data-bs-slide="next">
-                <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                <span class="visually-hidden">Next</span>
-              </button>
-            </div>
-          </div>
-          <div class="col-lg-4 col-sm-6 col-12 order-sm-1 order-md-2 order-lg-2 order-md-2 order-xl-2 order-xxl-2">
-            <p class="fw-bold">Cimahi Open Data Mobile Apps - React Native</p>
-            <p class="">Develop an Mobile Apps for Cimahi Open Data.</p>
-            <span class="text-muted">
-              Cimahi Open Data Mobile Apps is an application to display datasets to support transparency between the government and the people and is expected to increase people's participation in presenting transparency related to information in government.</span>
-          </div>
-        </div>
-
-        <div class="d-block d-sm-none d-md-none d-lg-none d-xl-none d-xxl-none">
-          <hr>
-        </div>
-
-        <div class="row justify-content-center mt-5 mb-5">
-          <div class="col-lg-4 col-sm-6 col-12 order-2 order-sm-1 order-md-1 order-lg-1 order-md-1 order-xl-1 order-xxl-1">
-            <p class="fw-bold">Cimahi Open Data API - Laravel/Lumen</p>
-            <p>Develop an API to consume for Cimahi Open Data Mobile Apps.</p>
-            <span class="text-muted">
-              Cimahi Open Data Mobile Apps is an application to display datasets to support transparency between the government and the people and is expected to increase people's participation in presenting transparency related to information in government.
-            </span>
-            <p>
-              <a class="text-decoration-none" href="https://cimahiopendata.herokuapp.com/">Link Demo Project</a>
-            </p>
-          </div>
-          <div class="col-lg-4 col-sm-6 col-12 order-1 order-sm-1 order-md-2 order-lg-2 order-md-2 order-xl-2 order-xxl-2">
-            <div id="carousel5" class="carousel slide mb-2" data-bs-ride="carousel">
-              <div class="carousel-inner">
-                <div class="carousel-item active">
-                  <img src="./assets/img/portfolio/backend/cimahi/1.jpg" class="d-block w-100" alt="...">
-                </div>
-                <div class="carousel-item">
-                  <img src="./assets/img/portfolio/backend/cimahi/2.jpg" class="d-block w-100" alt="...">
-                </div>
-                <div class="carousel-item">
-                  <img src="./assets/img/portfolio/backend/cimahi/3.jpg" class="d-block w-100" alt="...">
-                </div>
-              </div>
-              <button class="carousel-control-prev" type="button" data-bs-target="#carousel5" data-bs-slide="prev">
-                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                <span class="visually-hidden">Previous</span>
-              </button>
-              <button class="carousel-control-next" type="button" data-bs-target="#carousel5" data-bs-slide="next">
-                <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                <span class="visually-hidden">Next</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div class="text-center">
-          <a href="https://github.com/satriabagusi" class="btn btn-outline-primary rounded-pill">See More</a>
-        </div>
-
       </section>
+    </footer>
 
-      <div class="row justify-content-center">
-        <div class="col-10">
-          <hr>
-        </div>
-      </div>
+    <a
+      href="#hero"
+      class="btn btn-primary btn-icon position-fixed"
+      id="backToTopBtn"
+      style="bottom: 2rem; right: 2rem; z-index: 999"
+    >
+      <i class="ti ti-arrow-up"></i>
+    </a>
 
-      <section id="contact" class="container-fluid mt-5 mb-5 container-fluid">
-        <h4 class="display-6 mt-5 text-center">Contact</h4>
-        <p class="text-center text-muted">Get in touch with me</p>
-        <div class="row justify-content-center">
-          <div class="col-12 col-md-4 col-lg-4 col-xl-4 col-xxl-4 text-center mb-4">
-            <button class="btn btn-outline-primary rounded-3">
-              <a target="_blank" rel="noopener noreferrer" class="text-decoration-none" href="mailto:satria.bagus18@gmail.com" onmouseover="this.style.color='white'" onMouseOut="this.style.color='#5964F8'"><i class="fs-1 bi bi-envelope"></i></a>
-            </button>
-            <p class="text-muted mt-2 ">Email</p>
-            <a target="_blank" rel="noopener noreferrer" class="text-decoration-none" href="mailto:satria.bagus18@gmail.com">satria.bagus18@gmail.com</a>
-          </div>
-          <div class="col-12 col-md-4 col-lg-4 col-xl-4 col-xxl-4 text-center mb-4">
-            <button class="btn btn-outline-primary rounded-3">
-              <a target="_blank" rel="noopener noreferrer" class="text-decoration-none" href="https://www.linkedin.com/in/satriabagus/" onmouseover="this.style.color='white'" onMouseOut="this.style.color='#5964F8'"><i class="fs-1 bi bi-linkedin"></i></a>
-            </button>
-            <p class="text-muted mt-2">LinkedIn</p>
-            <a target="_blank" rel="noopener noreferrer" class="text-decoration-none" href="https://www.linkedin.com/in/satriabagus/">Satria Bagus LinkedIn</a>
-          </div>
-          <div class="col-12 col-md-4 col-lg-4 col-xl-4 col-xxl-4 text-center mb-4">
-            <button class="btn btn-outline-primary rounded-3">
-              <a target="_blank" rel="noopener noreferrer" class="text-decoration-none" href="https://github.com/satriabagusi" onmouseover="this.style.color='white'" onMouseOut="this.style.color='#5964F8'"><i class="fs-1 bi bi-github"></i></a>
-            </button>
-            <p class="text-muted mt-2">GitHub</p>
-            <a target="_blank" rel="noopener noreferrer" class="text-decoration-none" href="https://github.com/satriabagusi">Satria Bagus GitHub</a>
-          </div>
-        </div>
+    <script src="https://unpkg.com/@tabler/core@latest/dist/js/tabler.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+      AOS.init();
 
-      </section>
+      // Split animation + fade on scroll
+      const hero = document.querySelector("#hero");
+      const splitLeft = hero.querySelector(".split-left");
+      const splitRight = hero.querySelector(".split-right");
+      const fadeEl = hero.querySelector(".scroll-fade-down");
 
-      <footer class="bg-light mt-5">
-        <div class="row container-fluid p-4">
-          <div class="col-lg-5 col-8 col-sm-4 mb-4">
-            <h5 class="text-uppercase fw-bold">Satria Bagus</h5>
-            <p class="text-secondary">I'm Satria and this is my Website Portfolio</p>
-          </div>
-          <div class="col-lg-4 col-8 col-sm-4 mb-4">
-            <h5 class="text-uppercase fw-bold">Explore</h5>
-            <ul style="list-style-type: none;">
-              <li><a class="text-decoration-none text-black" href="#">Home</a></li>
-              <li><a class="text-decoration-none text-black" href="#">About</a></li>
-              <li><a class="text-decoration-none text-black" href="#">Recent Work</a></li>
-              <li><a class="text-decoration-none text-black" href="#">Portfolio</a></li>
-            </ul>
-          </div>
-          <div class="col-lg-3 col-8 col-sm-4 mb-4">
-            <h6 class="text-uppercase fw-bold">Reach me on :</h6>
-            <ul style="list-style-type: none;">
-              <li><i class="bi bi-instagram"></i> <a target="_blank" rel="noopener noreferrer" class="text-decoration-none" href="https://www.instagram.com/satriabagus_">Instagram</a> </li>
-              <li><i class="bi bi-linkedin"></i> <a target="_blank" rel="noopener noreferrer" class="text-decoration-none" href="https://www.linkedin.com/in/satriabagus/">LinkedIn</a></li>
-              <li><i class="bi bi-github"></i> <a target="_blank" rel="noopener noreferrer" class="text-decoration-none" href="https://github.com/satriabagusi">Github</a> </li>
-            </ul>
-          </div>
-          <div class="col">
+      window.addEventListener("scroll", () => {
+        const offset = window.scrollY;
 
-          </div>
-        </div>
-      </footer>
+        // Hero Split Effect
+        splitLeft.style.transform = `translateX(-${offset * 0.6}px)`;
+        splitRight.style.transform = `translateX(${offset * 0.6}px)`;
 
+        // Fade-down effect
+        if (offset < 100) {
+          fadeEl.classList.add("visible");
+        } else {
+          fadeEl.classList.remove("visible");
+        }
+      });
 
-    <script src="/assets/js/bootstrap.bundle.min.js"></script>
+      // Trigger on load
+      window.dispatchEvent(new Event("scroll"));
+      const backToTopBtn = document.getElementById("backToTopBtn");
+
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 40) {
+          backToTopBtn.classList.add("show");
+        } else {
+          backToTopBtn.classList.remove("show");
+        }
+      });
+
+      const navbar = document.getElementById("mainNavbar");
+
+      window.addEventListener("scroll", () => {
+        const heroBottom = hero.offsetTop + hero.offsetHeight;
+        if (window.scrollY > heroBottom - 100) {
+          navbar.style.display = "block";
+          navbar.style.opacity = "1";
+        } else {
+          navbar.style.opacity = "0";
+          setTimeout(() => {
+            navbar.style.display = "none";
+          }, 50);
+        }
+      });
+
+      document.querySelectorAll(".accordion-collapse").forEach((el) => {
+        el.classList.add("collapse");
+      });
+      const canvas = document.getElementById("stars-canvas");
+      const ctx = canvas.getContext("2d");
+      let stars = [];
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        createStars();
+      }
+
+      function createStars() {
+        stars = [];
+        for (let i = 0; i < 120; i++) {
+          stars.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            r: Math.random() * 1.2,
+            dx: (Math.random() - 0.5) * 0.2,
+            dy: (Math.random() - 0.5) * 0.2,
+          });
+        }
+      }
+
+      function drawStars() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "white";
+        stars.forEach((star) => {
+          ctx.beginPath();
+          ctx.arc(star.x, star.y, star.r, 0, 2 * Math.PI);
+          ctx.fill();
+          star.x += star.dx;
+          star.y += star.dy;
+
+          // wrap around edges
+          if (star.x < 0 || star.x > canvas.width) star.dx *= -1;
+          if (star.y < 0 || star.y > canvas.height) star.dy *= -1;
+        });
+        requestAnimationFrame(drawStars);
+      }
+
+      window.addEventListener("resize", resizeCanvas);
+      resizeCanvas();
+      drawStars();
+
+      const container = document.getElementById("space-flock");
+
+      function spawnSpaceship() {
+        const img = document.createElement("img");
+        img.src = "/assets/img/spaceship.png"; // Ganti dengan file milikmu
+        img.classList.add("spaceship");
+
+        // Posisi awal acak
+        const startX = Math.random() * window.innerWidth;
+        const startY = Math.random() * window.innerHeight;
+        img.style.left = `${startX}px`;
+        img.style.top = `${startY}px`;
+
+        // Arah acak (X dan Y bisa negatif atau positif)
+        const dirX = (Math.random() - 0.5) * 2000;
+        const dirY = (Math.random() - 0.5) * 1000;
+
+        // Tambahkan ke DOM
+        container.appendChild(img);
+
+        // Trigger animasi gerak
+        setTimeout(() => {
+          img.style.transform = `translate(${dirX}px, ${dirY}px) rotate(${
+            Math.random() * 360
+          }deg)`;
+        }, 100); // beri delay kecil agar transition bekerja
+
+        // Hapus setelah selesai
+        setTimeout(() => {
+          container.removeChild(img);
+        }, 6000); // waktu animasi + extra
+      }
+
+      // Muncul pesawat tiap 3-5 detik (acak)
+      setInterval(() => {
+        spawnSpaceship();
+      }, Math.random() * 2000 + 3000); // antara 3-5 detik
+
+      // Jalankan awal
+      spawnSpaceship();
+    </script>
   </body>
 </html>
