@@ -23,7 +23,7 @@ const copy = {
     work: {
       title: "Yang saya bikin",
       intro:
-        "Empat sistem yang paling nunjukin cara saya kerja. Sistem privat dan arsip ada di bagian Pengalaman."
+        "Empat sistem yang paling nunjukin cara saya kerja. RFID access card saya taruh paling atas karena ini gabungan hardware dan web. Sistem privat dan arsip ada di bagian Pengalaman."
     },
     proof: {
       title: "Pengalaman",
@@ -52,7 +52,7 @@ const copy = {
     meta: {
       title: "Satria Bagus Indrajati – Full-stack Developer",
       description:
-        "Portofolio Satria Bagus Indrajati. Full-stack developer yang bikin sistem Laravel, React, dan IoT buat rumah sakit, kilang, dan ritel."
+        "Portofolio Satria Bagus Indrajati. Full-stack developer yang bikin sistem Laravel, React, dan IoT – termasuk RFID access control – buat rumah sakit, kilang, dan ritel."
     }
   },
   en: {
@@ -74,7 +74,7 @@ const copy = {
     work: {
       title: "Made by me",
       intro:
-        "Four systems that show how I work. Private and archived stuff is in the Experience section."
+        "Four systems that show how I work. The RFID access card comes first because it combines hardware and web. Private and archived stuff is in Experience."
     },
     proof: {
       title: "Experience",
@@ -103,12 +103,73 @@ const copy = {
     meta: {
       title: "Satria Bagus Indrajati – Full-stack Developer",
       description:
-        "Portfolio of Satria Bagus Indrajati, a full-stack developer making Laravel, React, and IoT systems for hospitals, refineries, and retail."
+        "Portfolio of Satria Bagus Indrajati, a full-stack developer making Laravel, React, and IoT systems — including RFID access control — for hospitals, refineries, and retail."
     }
   }
 };
 
 const projects = [
+  {
+    id: "dcu",
+    featured: true,
+    badge: {
+      id: "Proyek unggulan · RFID",
+      en: "Featured build · RFID"
+    },
+    title: {
+      id: "RFID access card buat gerbang fuel terminal",
+      en: "RFID access card for a fuel terminal"
+    },
+    meta: {
+      id: "DCU Access Card · Pertamina Tasikmalaya · 2024–2025 · Laravel · RFID · custom reader",
+      en: "DCU Access Card · Pertamina Tasikmalaya · 2024–2025 · Laravel · RFID · custom reader"
+    },
+    body: {
+      id: "Kartu RFID pekerja dicek di reader custom sebelum turnstile atau pintu kantor kebuka. Sistem jalan offline di server lokal, nyatet absensi safety talk, dan nyiapin rekap MCU harian.",
+      en: "A worker's RFID card is checked by a custom reader before the turnstile or office door opens. The system runs offline on a local server, logs safety-talk attendance, and prepares the daily MCU recap."
+    },
+    images: [
+      {
+        src: "assets/img/portfolio/dcu/checkout.jpg",
+        width: 1201,
+        height: 1600,
+        alt: {
+          id: "Layar checkout DCU Access Card dengan logo klien disamarkan",
+          en: "DCU Access Card checkout screen with the client logo blurred"
+        },
+        caption: {
+          id: "Checkout akses: status Fit to Work nentuin siapa yang boleh lewat. Logo klien disamarkan.",
+          en: "Access checkout: Fit to Work status decides who gets through. Client logo is blurred."
+        }
+      },
+      {
+        src: "assets/img/portfolio/dcu/attendance.jpg",
+        width: 899,
+        height: 1599,
+        alt: {
+          id: "Layar absensi safety talk dengan data pekerja disamarkan",
+          en: "Safety-talk attendance screen with worker data blurred"
+        },
+        caption: {
+          id: "Absensi safety talk lewat kartu RFID. Data pribadi disamarkan.",
+          en: "Safety-talk attendance via RFID card. Personal data is blurred."
+        }
+      },
+      {
+        src: "assets/img/portfolio/dcu/reader.jpg",
+        width: 900,
+        height: 1600,
+        alt: {
+          id: "Modul NFC dan LCD pada reader RFID custom",
+          en: "NFC module and LCD on the custom RFID reader"
+        },
+        caption: {
+          id: "Reader custom: modul NFC, LCD, dan kontroler yang dirakit buat gate.",
+          en: "Custom reader: NFC module, LCD, and controller built for the gate."
+        }
+      }
+    ]
+  },
   {
     id: "snapblink",
     tint: true,
@@ -184,33 +245,6 @@ const projects = [
       en: "Sales Order – the flow from order to warehouse to delivery."
     },
     link: "https://salesorder.movetechid.com"
-  },
-  {
-    id: "dcu",
-    tint: false,
-    title: {
-      id: "Gerbang dengan syarat Fit to Work",
-      en: "A gate that checks Fit to Work"
-    },
-    meta: {
-      id: "DCU Access Card · Pertamina Tasikmalaya · 2024–2025 · Laravel · RFID",
-      en: "DCU Access Card · Pertamina Tasikmalaya · 2024–2025 · Laravel · RFID"
-    },
-    body: {
-      id: "Turnstile dan pintu kantor cuma kebuka buat pekerja yang statusnya Fit to Work. Reader RFID custom, server lokal offline, dan rekap MCU harian.",
-      en: "The turnstile and office door only open for workers with Fit to Work status. Custom RFID reader, offline local server, and a daily MCU recap."
-    },
-    image: "assets/img/portfolio/dcu/login-1440.png",
-    width: 1440,
-    height: 900,
-    alt: {
-      id: "Halaman masuk DCU Access Card Fuel Terminal Tasikmalaya",
-      en: "DCU Access Card login page, Fuel Terminal Tasikmalaya"
-    },
-    caption: {
-      id: "DCU Access Card – nentuin akses gate di Fuel Terminal Tasikmalaya.",
-      en: "DCU Access Card – deciding who gets through the gate at Fuel Terminal Tasikmalaya."
-    }
   }
 ];
 
@@ -308,8 +342,18 @@ const app = createApp({
           title: project.title[lang.value],
           meta: project.meta[lang.value],
           body: project.body[lang.value],
-          alt: project.alt[lang.value],
-          caption: project.caption[lang.value]
+          badge: project.badge ? project.badge[lang.value] : null,
+          alt: project.alt ? project.alt[lang.value] : "",
+          caption: project.caption ? project.caption[lang.value] : "",
+          images: project.images
+            ? project.images.map(function (shot) {
+                return {
+                  ...shot,
+                  alt: shot.alt[lang.value],
+                  caption: shot.caption[lang.value]
+                };
+              })
+            : null
         };
       })
     );

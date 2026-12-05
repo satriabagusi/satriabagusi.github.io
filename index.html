@@ -6,14 +6,14 @@
     <title>Satria Bagus Indrajati – Full-stack Developer</title>
     <meta
       name="description"
-      content="Portfolio of Satria Bagus Indrajati, a full-stack developer making Laravel, React, and IoT systems for hospitals, refineries, and retail."
+      content="Portfolio of Satria Bagus Indrajati, a full-stack developer making Laravel, React, and IoT systems — including RFID access control — for hospitals, refineries, and retail."
     />
     <link rel="canonical" href="https://satriabagusi.github.io/" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Satria Bagus Indrajati – Full-stack Developer" />
     <meta
       property="og:description"
-      content="Web systems for hospitals, refineries, and retail. Laravel, React, and IoT integration."
+      content="Web systems for hospitals, refineries, and retail. Laravel, React, IoT, and RFID access control."
     />
     <meta property="og:url" content="https://satriabagusi.github.io/" />
     <meta property="og:image" content="https://satriabagusi.github.io/assets/img/portfolio/snapblink/dashboard-1440.png" />
@@ -128,8 +128,9 @@
           <div class="section-head">
             <h2 id="work-title" v-reveal="'left'" v-t="ui.work.title">Made by me</h2>
             <p class="section-intro" v-reveal="{ variant: 'up', delay: 1 }" v-t="ui.work.intro">
-              Four systems that show how I work. Private and archived stuff is in
-              the Experience section.
+              Four systems that show how I work. The RFID access card comes first
+              because it combines hardware and web. Private and archived stuff is in
+              Experience.
             </p>
           </div>
 
@@ -138,7 +139,7 @@
               v-for="(project, index) in projectList"
               :key="project.id"
               class="case"
-              :class="{ 'case--tinted': project.tint }"
+              :class="{ 'case--tinted': project.tint, 'case--featured': project.featured }"
             >
               <header class="case__head" v-reveal="'up'">
                 <h3 class="case__title" v-t="project.title"></h3>
@@ -146,6 +147,7 @@
               </header>
               <div class="case__body">
                 <div class="case__text" v-reveal="index % 2 === 0 ? 'left' : 'right'">
+                  <p v-if="project.badge" class="case__badge" v-t="project.badge"></p>
                   <p v-t="project.body"></p>
                   <a
                     v-if="project.link"
@@ -157,7 +159,23 @@
                   ></a>
                 </div>
                 <figure class="case__media" v-reveal="index % 2 === 0 ? 'right' : 'left'">
-                  <div class="case__media-frame">
+                  <div v-if="project.images" class="case__gallery">
+                    <div
+                      v-for="shot in project.images"
+                      :key="shot.src"
+                      class="case__shot"
+                    >
+                      <img
+                        :src="shot.src"
+                        :width="shot.width"
+                        :height="shot.height"
+                        loading="lazy"
+                        :alt="shot.alt"
+                      />
+                      <p class="case__shot-caption" v-t="shot.caption"></p>
+                    </div>
+                  </div>
+                  <div v-else class="case__media-frame">
                     <img
                       :src="project.image"
                       :width="project.width"
@@ -166,7 +184,7 @@
                       :alt="project.alt"
                     />
                   </div>
-                  <figcaption v-t="project.caption"></figcaption>
+                  <figcaption v-if="!project.images" v-t="project.caption"></figcaption>
                 </figure>
               </div>
             </article>
