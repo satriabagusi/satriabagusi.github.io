@@ -13,7 +13,7 @@ const copy = {
       contact: "Kontak"
     },
     hero: {
-      role: "Full-stack developer · Laravel / React / IoT",
+      role: "Full-stack developer · IoT engineer · spesialis RFID",
       lead: "Saya bikin sistem web buat rumah sakit, kilang, dan ritel – dari dashboard Laravel sampai perangkat RFID dan printer thermal.",
       cta: "Lihat karya",
       cv: "Unduh CV (PDF)",
@@ -23,7 +23,7 @@ const copy = {
     work: {
       title: "Yang saya bikin",
       intro:
-        "Empat sistem yang paling nunjukin cara saya kerja. RFID access card saya taruh paling atas karena ini gabungan hardware dan web. Sistem privat dan arsip ada di bagian Pengalaman."
+        "Empat sistem yang paling nunjukin cara saya kerja. RFID access card saya taruh paling atas karena di proyek ini saya kerja sebagai IoT engineer: reader custom, firmware, dan web offline. Sistem privat dan arsip ada di bagian Pengalaman."
     },
     proof: {
       title: "Pengalaman",
@@ -36,7 +36,7 @@ const copy = {
     tags: { private: "(privat)", archive: "(arsip)" },
     about: {
       title: "Tentang",
-      text: "Saya full-stack developer yang tinggal di Indramayu. Empat tahun terakhir bikin sistem buat rumah sakit, kilang, dan ritel – dari backend Laravel sampai perangkat RFID dan printer thermal. Saya suka sistem yang alurnya jelas dan dipakai orang tiap hari.",
+      text: "Saya full-stack developer yang tinggal di Indramayu. Empat tahun terakhir bikin sistem buat rumah sakit, kilang, dan ritel – dari backend Laravel sampai perangkat RFID dan printer thermal. Saya paling suka bagian yang nyambungin software ke perangkat: reader RFID, firmware, dan server lokal. Saya suka sistem yang alurnya jelas dan dipakai orang tiap hari.",
       link: "Lagi terbuka buat posisi full-time dan proyek freelance.",
       stackTitle: "Perangkat"
     },
@@ -50,9 +50,9 @@ const copy = {
       cv: "CV (PDF)"
     },
     meta: {
-      title: "Satria Bagus Indrajati – Full-stack Developer",
+      title: "Satria Bagus Indrajati – Full-stack & IoT Developer",
       description:
-        "Portofolio Satria Bagus Indrajati. Full-stack developer yang bikin sistem Laravel, React, dan IoT – termasuk RFID access control – buat rumah sakit, kilang, dan ritel."
+        "Portofolio Satria Bagus Indrajati. Full-stack dan IoT developer yang bikin sistem Laravel, React, dan RFID access control buat rumah sakit, kilang, dan ritel."
     }
   },
   en: {
@@ -64,7 +64,7 @@ const copy = {
       contact: "Contact"
     },
     hero: {
-      role: "Full-stack developer · Laravel / React / IoT",
+      role: "Full-stack developer · IoT engineer · RFID specialist",
       lead: "I make web systems for hospitals, refineries, and retail – from Laravel dashboards to RFID devices and thermal printers.",
       cta: "See my work",
       cv: "Download CV (PDF)",
@@ -74,7 +74,7 @@ const copy = {
     work: {
       title: "Made by me",
       intro:
-        "Four systems that show how I work. The RFID access card comes first because it combines hardware and web. Private and archived stuff is in Experience."
+        "Four systems that show how I work. I put the RFID access card first because here I worked as an IoT engineer: custom reader, firmware, and offline web. Private and archived stuff is in Experience."
     },
     proof: {
       title: "Experience",
@@ -87,7 +87,7 @@ const copy = {
     tags: { private: "(private)", archive: "(archived)" },
     about: {
       title: "A bit about me",
-      text: "I'm a full-stack developer based in Indramayu. For the last four years I've been building systems for hospitals, refineries, and retail – from Laravel backends to RFID devices and thermal printers. I like systems with clear flows that people actually use every day.",
+      text: "I'm a full-stack developer based in Indramayu. For the last four years I've been building systems for hospitals, refineries, and retail – from Laravel backends to RFID devices and thermal printers. I like the part where software meets hardware: RFID readers, firmware, and local servers. I like systems with clear flows that people actually use every day.",
       link: "Open for full-time roles and freelance projects.",
       stackTitle: "Stack"
     },
@@ -101,9 +101,9 @@ const copy = {
       cv: "CV (PDF)"
     },
     meta: {
-      title: "Satria Bagus Indrajati – Full-stack Developer",
+      title: "Satria Bagus Indrajati – Full-stack & IoT Developer",
       description:
-        "Portfolio of Satria Bagus Indrajati, a full-stack developer making Laravel, React, and IoT systems — including RFID access control — for hospitals, refineries, and retail."
+        "Portfolio of Satria Bagus Indrajati, a full-stack and IoT developer building Laravel, React, and RFID access-control systems for hospitals, refineries, and retail."
     }
   }
 };
@@ -112,10 +112,6 @@ const projects = [
   {
     id: "dcu",
     featured: true,
-    badge: {
-      id: "Proyek unggulan · RFID",
-      en: "Featured build · RFID"
-    },
     title: {
       id: "RFID access card buat gerbang fuel terminal",
       en: "RFID access card for a fuel terminal"
@@ -125,8 +121,8 @@ const projects = [
       en: "DCU Access Card · Pertamina Tasikmalaya · 2024–2025 · Laravel · RFID · custom reader"
     },
     body: {
-      id: "Kartu RFID pekerja dicek di reader custom sebelum turnstile atau pintu kantor kebuka. Sistem jalan offline di server lokal, nyatet absensi safety talk, dan nyiapin rekap MCU harian.",
-      en: "A worker's RFID card is checked by a custom reader before the turnstile or office door opens. The system runs offline on a local server, logs safety-talk attendance, and prepares the daily MCU recap."
+      id: "Kartu RFID pekerja dicek di reader custom sebelum turnstile atau pintu kantor kebuka. Saya pegang firmware reader, backend, dan alur aksesnya; sistem jalan offline di server lokal, nyatet absensi safety talk, dan nyiapin rekap MCU harian.",
+      en: "A worker's RFID card is checked by a custom reader before the turnstile or office door opens. I built the reader firmware, backend, and access flow; the system runs offline on a local server, logs safety-talk attendance, and prepares the daily MCU recap."
     },
     images: [
       {
@@ -153,6 +149,19 @@ const projects = [
         caption: {
           id: "Absensi safety talk lewat kartu RFID. Data pribadi disamarkan.",
           en: "Safety-talk attendance via RFID card. Personal data is blurred."
+        }
+      },
+      {
+        src: "assets/img/portfolio/dcu/gate.jpg",
+        width: 1200,
+        height: 1600,
+        alt: {
+          id: "Pos sekuriti dan papan access card di gate fuel terminal",
+          en: "Security post and access-card sign at the fuel terminal gate"
+        },
+        caption: {
+          id: "Implementasi di gate: pos sekuriti dan aturan access card. Logo klien, data kontraktor, dan wajah disamarkan.",
+          en: "Gate implementation: security post and access-card rules. Client logo, contractor data, and faces are blurred."
         }
       },
       {
@@ -342,7 +351,6 @@ const app = createApp({
           title: project.title[lang.value],
           meta: project.meta[lang.value],
           body: project.body[lang.value],
-          badge: project.badge ? project.badge[lang.value] : null,
           alt: project.alt ? project.alt[lang.value] : "",
           caption: project.caption ? project.caption[lang.value] : "",
           images: project.images
