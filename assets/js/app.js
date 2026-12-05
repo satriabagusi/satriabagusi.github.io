@@ -130,12 +130,12 @@ const projects = [
         width: 1201,
         height: 1600,
         alt: {
-          id: "Layar checkout DCU Access Card dengan logo klien disamarkan",
-          en: "DCU Access Card checkout screen with the client logo blurred"
+          id: "Layar checkout DCU Access Card di fuel terminal",
+          en: "DCU Access Card checkout screen at the fuel terminal"
         },
         caption: {
-          id: "Checkout akses: status Fit to Work nentuin siapa yang boleh lewat. Logo klien disamarkan.",
-          en: "Access checkout: Fit to Work status decides who gets through. Client logo is blurred."
+          id: "Checkout akses: status Fit to Work nentuin siapa yang boleh lewat.",
+          en: "Access checkout: Fit to Work status decides who gets through."
         }
       },
       {
@@ -143,12 +143,12 @@ const projects = [
         width: 899,
         height: 1599,
         alt: {
-          id: "Layar absensi safety talk dengan data pekerja disamarkan",
-          en: "Safety-talk attendance screen with worker data blurred"
+          id: "Layar absensi safety talk dengan kartu RFID",
+          en: "Safety-talk attendance screen with an RFID card"
         },
         caption: {
-          id: "Absensi safety talk lewat kartu RFID. Data pribadi disamarkan.",
-          en: "Safety-talk attendance via RFID card. Personal data is blurred."
+          id: "Absensi safety talk lewat kartu RFID.",
+          en: "Safety-talk attendance via RFID card."
         }
       },
       {
@@ -160,8 +160,8 @@ const projects = [
           en: "Security post and access-card sign at the fuel terminal gate"
         },
         caption: {
-          id: "Implementasi di gate: pos sekuriti dan aturan access card. Logo klien, data kontraktor, dan wajah disamarkan.",
-          en: "Gate implementation: security post and access-card rules. Client logo, contractor data, and faces are blurred."
+          id: "Implementasi di gate: pos sekuriti dan aturan access card.",
+          en: "Gate implementation: security post and access-card rules."
         }
       },
       {
