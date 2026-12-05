@@ -1,1153 +1,291 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="id" class="no-js">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Satria Bagus – Software Developer</title>
-    <link
-      href="https://unpkg.com/@tabler/core@latest/dist/css/tabler.min.css"
-      rel="stylesheet"
+    <title>Satria Bagus Indrajati – Full-stack Developer</title>
+    <meta
+      name="description"
+      content="Portofolio Satria Bagus Indrajati. Full-stack developer yang bikin sistem Laravel, React, dan IoT buat rumah sakit, kilang, dan ritel."
     />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"
+    <link rel="canonical" href="https://satriabagusi.github.io/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Satria Bagus Indrajati – Full-stack Developer" />
+    <meta
+      property="og:description"
+      content="Sistem web buat rumah sakit, kilang, dan ritel. Laravel, React, dan integrasi IoT."
     />
-    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+    <meta property="og:url" content="https://satriabagusi.github.io/" />
+    <meta property="og:image" content="https://satriabagusi.github.io/assets/img/portfolio/snapblink/dashboard-1440.png" />
+    <meta name="theme-color" content="#0a0c0b" />
+    <link rel="icon" href="assets/img/logo.png" type="image/png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Kode+Mono:wght@400..700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Kode+Mono:wght@400;500;700&display=swap"
       rel="stylesheet"
     />
-    <style>
-      .kode-mono {
-        font-family: "Kode Mono", monospace;
-        font-optical-sizing: auto;
-        font-weight: 400;
-        font-style: normal;
-      }
-
-      body,
-      html {
-        margin: 0;
-        padding: 0;
-      }
-
-      .container-fluid,
-      .container-xl,
-      .container {
-        padding-left: 0 !important;
-        padding-right: 0 !important;
-      }
-
-      html {
-        scroll-behavior: smooth;
-      }
-      body {
-        font-family: "Kode Mono", monospace;
-        color: var(--tblr-text-color);
-        margin: 0 !important;
-        padding: 0 !important;
-      }
-      .split-text .split-left,
-      .split-text .split-right {
-        transition: transform 0.6s ease;
-        display: inline-block;
-      }
-
-      .scrolled .split-left {
-        transform: translateX(-100vh);
-      }
-      .scrolled .split-right {
-        transform: translateX(100vh);
-      }
-      .scroll-fade-down {
-        opacity: 0;
-        transform: translateY(50px);
-        transition: all 0.6s ease;
-      }
-      .scroll-fade-down.visible {
-        opacity: 1;
-        transform: translateY(0);
-      }
-      html[data-theme="dark"] {
-        --tblr-bg-surface: #000000 !important;
-        --tblr-bg-card: #111111 !important;
-        --tblr-text-color: #ffffff !important;
-        --tblr-border-color: #222222 !important;
-        --tblr-muted: #bbbbbb !important;
-      }
-
-      .card {
-        background-color: var(--tblr-bg-card);
-        color: var(--tblr-text-color);
-        border-color: var(--tblr-border-color);
-      }
-
-      .bg-dark {
-        background-color: #1a191d !important;
-      }
-
-      section {
-        margin-bottom: 10vh;
-      }
-      #backToTopBtn {
-        opacity: 0;
-        transform: scale(0.8);
-        pointer-events: none;
-        transition: opacity 0.3s ease, transform 0.3s ease;
-      }
-
-      #backToTopBtn.show {
-        opacity: 1;
-        transform: scale(1);
-        pointer-events: auto;
-      }
-      footer a:hover {
-        color: #93c5fd !important;
-        text-decoration: underline;
-      }
-      #mainNavbar {
-        background-color: rgba(0, 0, 0, 0.3); /* transparent black */
-        backdrop-filter: blur(10px); /* optional blur */
-        transition: opacity 0.03s ease;
-      }
-      #mainNavbar .nav-link {
-        font-size: 1rem;
-      }
-      #heroNav a {
-        font-family: "Kode Mono", monospace;
-        color: #ccc;
-        font-size: 0.9rem;
-        transition: color 0.3s ease;
-      }
-      #heroNav a:hover {
-        color: #fff;
-        text-decoration: underline;
-      }
-      #heroNav a::before {
-        content: attr(data-index);
-        color: #555;
-        font-size: 0.75rem;
-        position: absolute;
-        top: -1rem;
-        left: 50%;
-        transform: translateX(-50%);
-      }
-      #heroNav a.active {
-        color: #5eead4; /* Tailwind cyan-300 */
-      }
-      .carousel-inner img {
-        height: 60vh;
-        object-fit: cover;
-      }
-      .accordion-item {
-        border: 2px solid #333 !important;
-        border-radius: 0.5rem;
-        background-color: #111;
-        margin-bottom: 1rem;
-      }
-
-      .accordion-button {
-        font-weight: bold;
-        color: #fff !important;
-        background-color: transparent;
-        transition: background-color 0.3s ease;
-        position: relative;
-        padding-left: 2.5rem;
-      }
-
-      .accordion-button::after {
-        display: none !important;
-      }
-
-      .accordion-button::before {
-        content: "+";
-        position: absolute;
-        left: 1.25rem;
-        top: 50%;
-        transform: translateY(-50%);
-        font-size: 1.25rem;
-        color: #ccc;
-        transition: transform 0.3s ease, color 0.3s ease;
-      }
-
-      .accordion-button:not(.collapsed)::before {
-        content: "–";
-        color: #fff;
-      }
-
-      .accordion-body {
-        color: #bbb;
-        background-color: #000;
-        border-top: 1px solid #333;
-        border-radius: 0 0 0.5rem 0.5rem;
-        padding: 1rem 1.5rem;
-      }
-
-      .accordion .badge {
-        margin-right: 0.5rem;
-        margin-top: 0.5rem;
-      }
-      #stars-canvas {
-        position: fixed;
-        top: 0;
-        left: 0;
-        z-index: 0;
-        width: 100%;
-        height: 100%;
-        pointer-events: none;
-      }
-
-      /* Pastikan semua konten berada di atas background */
-      body > *:not(#stars-canvas) {
-        position: relative;
-        z-index: 1;
-      }
-
-      #space-flock {
-        position: fixed;
-        top: 0;
-        left: 0;
-        z-index: 0;
-        width: 100%;
-        height: 100%;
-        pointer-events: none;
-        overflow: hidden;
-      }
-
-      .spaceship {
-        position: absolute;
-        width: 50px;
-        opacity: 0.8;
-        transition: transform 5s linear, opacity 1s ease-in;
-      }
-    </style>
-  </head>
-  <body class="w-100 d-flex flex-column min-vh-100 bg-dark">
-    <canvas id="stars-canvas"></canvas>
-    <div id="space-flock"></div>
-    <header
-      id="mainNavbar"
-      class="position-fixed w-100 py-3"
-      style="z-index: 1000; display: none"
-    >
-      <nav class="d-flex justify-content-center">
-        <ul class="nav nav-pills gap-3">
-          <li class="nav-item">
-            <a class="nav-link text-white fw-semibold" href="#hero">/. home</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link text-white fw-semibold" href="#expertise"
-              >/. expertise</a
-            >
-          </li>
-          <li class="nav-item">
-            <a class="nav-link text-white fw-semibold" href="#portfolio"
-              >/. portfolio</a
-            >
-          </li>
-          <li class="nav-item">
-            <a class="nav-link text-white fw-semibold" href="#experience"
-              >/. experience</a
-            >
-          </li>
-          <li class="nav-item">
-            <a class="nav-link text-white fw-semibold" href="#contact"
-              >/. contact</a
-            >
-          </li>
-        </ul>
-      </nav>
-    </header>
-
-    <section
-      id="hero"
-      class="position-relative d-flex flex-column align-items-center justify-content-center min-vh-100 overflow-hidden"
-    >
-      <nav
-        id="heroNav"
-        class="position-absolute top-0 mt-4 w-100 d-flex justify-content-center gap-4"
-      >
-        <a href="#hero" class="text-white text-decoration-none">/. home</a>
-        <a href="#expertise" class="text-white text-decoration-none"
-          >/. expertise</a
-        >
-        <a href="#portfolio" class="text-white text-decoration-none"
-          >/. portfolio</a
-        >
-        <a href="#experience" class="text-white text-decoration-none"
-          >/. experience</a
-        >
-        <a href="#contact" class="text-white text-decoration-none"
-          >/. contact</a
-        >
-      </nav>
-      <div class="text-center">
-        <h1 class="display-1 fw-bold split-text">
-          <span class="split-left d-inline-block">Hi, I'm</span>
-          <span class="split-right d-inline-block">Satria Bagus</span>
-        </h1>
-        <p class="lead mt-4 fs-3 scroll-fade-down visible">
-          Software Developer • IoT System Integrator
-        </p>
-      </div>
-    </section>
-
-    <section
-      class="container-sm py-5 mb-5"
-      id="expertise"
-      style="min-height: 80vh"
-    >
-      <h2 class="text-center mb-4">Expertise</h2>
-      <div class="row g-4" data-aos="fade-up">
-        <div class="col-md-6" data-aos="fade-up" data-aos-delay="200">
-          <div class="card h-100">
-            <div class="card-body text-center">
-              <i class="ti ti-server text-primary" style="font-size: 2rem"></i>
-              <h5 class="mt-2">Software Dev</h5>
-              <p class="text-muted">
-                Laravel, Node.js, REST API, MySQL, Oracle, Livewire, VB.Net
-              </p>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-6" data-aos="fade-up" data-aos-delay="200">
-          <div class="card h-100">
-            <div class="card-body text-center">
-              <i
-                class="ti ti-device-mobile text-success"
-                style="font-size: 2rem"
-              ></i>
-              <h5 class="mt-2">Mobile Dev</h5>
-              <p class="text-muted">React Native for Android/iOS</p>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-6" data-aos="fade-up" data-aos-delay="200">
-          <div class="card h-100">
-            <div class="card-body text-center">
-              <i class="ti ti-cpu text-danger" style="font-size: 2rem"></i>
-              <h5 class="mt-2">IoT Systems</h5>
-              <p class="text-muted">Arduino, ESP32, sensor monitoring</p>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-6" data-aos="fade-up" data-aos-delay="200">
-          <div class="card h-100">
-            <div class="card-body text-center">
-              <i
-                class="ti ti-settings text-warning"
-                style="font-size: 2rem"
-              ></i>
-              <h5 class="mt-2">DevOps</h5>
-              <p class="text-muted">Docker, Linux server</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Showcase projects (SIMANIS, Open Data, etc.) inserted here -->
-    <section id="portfolio" class="container-sm py-5 mb-5">
-      <h2 class="text-center mb-4">My Portfolio</h2>
-      <div class="row g-4" data-aos="fade-up">
-        <div class="col-md-6">
-          <div class="card h-100">
-            <!-- Carousel Gallery -->
-            <div
-              id="carouselSimanis"
-              class="carousel slide"
-              data-bs-ride="carousel"
-            >
-              <div class="carousel-inner rounded-top">
-                <div class="carousel-item active">
-                  <img
-                    src="/assets/img/portfolio/rn/simanis/1.jpg"
-                    class="d-block w-100"
-                    alt="1"
-                  />
-                </div>
-                <div class="carousel-item">
-                  <img
-                    src="/assets/img/portfolio/rn/simanis/2.jpg"
-                    class="d-block w-100"
-                    alt="2"
-                  />
-                </div>
-                <div class="carousel-item">
-                  <img
-                    src="/assets/img/portfolio/rn/simanis/3.jpg"
-                    class="d-block w-100"
-                    alt="3"
-                  />
-                </div>
-                <div class="carousel-item">
-                  <img
-                    src="/assets/img/portfolio/rn/simanis/4.jpg"
-                    class="d-block w-100"
-                    alt="4"
-                  />
-                </div>
-              </div>
-              <button
-                class="carousel-control-prev"
-                type="button"
-                data-bs-target="#carouselSimanis"
-                data-bs-slide="prev"
-              >
-                <span class="carousel-control-prev-icon"></span>
-              </button>
-              <button
-                class="carousel-control-next"
-                type="button"
-                data-bs-target="#carouselSimanis"
-                data-bs-slide="next"
-              >
-                <span class="carousel-control-next-icon"></span>
-              </button>
-            </div>
-
-            <!-- Deskripsi -->
-            <div class="card-body">
-              <h5 class="card-title">SIMANIS – React Native</h5>
-              <p class="card-text">
-                Mobile app for Muara Enim Education Department. Includes
-                e-learning, classroom tools, and news updates.
-              </p>
-              <div>
-                <span class="badge bg-azure text-azure-fg">Mobile Apps</span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-6">
-          <div class="card h-100">
-            <!-- Carousel -->
-            <div
-              id="carouselCimahi"
-              class="carousel slide"
-              data-bs-ride="carousel"
-            >
-              <div class="carousel-inner rounded-top">
-                <div class="carousel-item active">
-                  <img
-                    src="/assets/img/portfolio/rn/cimahi/1.jpg"
-                    class="d-block w-100"
-                    alt="1"
-                  />
-                </div>
-                <div class="carousel-item">
-                  <img
-                    src="/assets/img/portfolio/rn/cimahi/2.jpg"
-                    class="d-block w-100"
-                    alt="2"
-                  />
-                </div>
-                <div class="carousel-item">
-                  <img
-                    src="/assets/img/portfolio/rn/cimahi/3.jpg"
-                    class="d-block w-100"
-                    alt="3"
-                  />
-                </div>
-                <div class="carousel-item">
-                  <img
-                    src="/assets/img/portfolio/rn/cimahi/4.jpg"
-                    class="d-block w-100"
-                    alt="4"
-                  />
-                </div>
-                <div class="carousel-item">
-                  <img
-                    src="/assets/img/portfolio/rn/cimahi/5.jpg"
-                    class="d-block w-100"
-                    alt="5"
-                  />
-                </div>
-                <div class="carousel-item">
-                  <img
-                    src="/assets/img/portfolio/rn/cimahi/6.jpg"
-                    class="d-block w-100"
-                    alt="6"
-                  />
-                </div>
-              </div>
-              <button
-                class="carousel-control-prev"
-                type="button"
-                data-bs-target="#carouselCimahi"
-                data-bs-slide="prev"
-              >
-                <span class="carousel-control-prev-icon"></span>
-              </button>
-              <button
-                class="carousel-control-next"
-                type="button"
-                data-bs-target="#carouselCimahi"
-                data-bs-slide="next"
-              >
-                <span class="carousel-control-next-icon"></span>
-              </button>
-            </div>
-
-            <!-- Deskripsi -->
-            <div class="card-body">
-              <h5 class="card-title">Cimahi Open Data – Mobile & API</h5>
-              <p class="card-text">
-                Mobile + API platform to publish open datasets from government
-                to public. Supports transparency and citizen engagement.
-              </p>
-              <div>
-                <span class="badge bg-azure text-azure-fg">Mobile Apps</span>
-                <span class="badge bg-red text-red-fg">Rest API</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-md-6">
-          <div class="card h-100">
-            <div
-              id="carouselBazokaaa"
-              class="carousel slide"
-              data-bs-ride="carousel"
-            >
-              <div class="carousel-inner rounded-top">
-                <div class="carousel-item active">
-                  <img
-                    src="/assets/img/portfolio/bazooka/1.png"
-                    class="d-block w-100"
-                    alt="1"
-                  />
-                </div>
-                <div class="carousel-item">
-                  <img
-                    src="/assets/img/portfolio/bazooka/2.png"
-                    class="d-block w-100"
-                    alt="2"
-                  />
-                </div>
-                <div class="carousel-item">
-                  <img
-                    src="/assets/img/portfolio/bazooka/3.png"
-                    class="d-block w-100"
-                    alt="3"
-                  />
-                </div>
-                <div class="carousel-item">
-                  <img
-                    src="/assets/img/portfolio/bazooka/4.png"
-                    class="d-block w-100"
-                    alt="4"
-                  />
-                </div>
-                <div class="carousel-item">
-                  <img
-                    src="/assets/img/portfolio/bazooka/5.png"
-                    class="d-block w-100"
-                    alt="5"
-                  />
-                </div>
-                <div class="carousel-item">
-                  <img
-                    src="/assets/img/portfolio/bazooka/6.png"
-                    class="d-block w-100"
-                    alt="6"
-                  />
-                </div>
-                <div class="carousel-item">
-                  <img
-                    src="/assets/img/portfolio/bazooka/7.png"
-                    class="d-block w-100"
-                    alt="6"
-                  />
-                </div>
-                <div class="carousel-item">
-                  <img
-                    src="/assets/img/portfolio/bazooka/8.png"
-                    class="d-block w-100"
-                    alt="6"
-                  />
-                </div>
-              </div>
-              <button
-                class="carousel-control-prev"
-                type="button"
-                data-bs-target="#carouselBazokaaa"
-                data-bs-slide="prev"
-              >
-                <span class="carousel-control-prev-icon"></span>
-              </button>
-              <button
-                class="carousel-control-next"
-                type="button"
-                data-bs-target="#carouselBazokaaa"
-                data-bs-slide="next"
-              >
-                <span class="carousel-control-next-icon"></span>
-              </button>
-            </div>
-            <div class="card-body">
-              <h5 class="card-title">Marketplace – Safety Festival</h5>
-              <p class="card-text">
-                Developed marketplace for Safety Festival 2021 PT. Pertamina.
-                Feature product listing, checkout, and dashboard admin.
-              </p>
-
-              <div>
-                <span class="badge bg-red text-red-fg">Laravel</span>
-                <span class="badge bg-yellow text-yellow-fg">jQuery</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-md-6">
-          <div class="card h-100">
-            <div
-              id="carouselHres"
-              class="carousel slide"
-              data-bs-ride="carousel"
-            >
-              <div class="carousel-inner rounded-top">
-                <div class="carousel-item active">
-                  <img
-                    src="/assets/img/portfolio/hres/1.png"
-                    class="d-block w-100"
-                    alt="1"
-                  />
-                </div>
-                <div class="carousel-item">
-                  <img
-                    src="/assets/img/portfolio/hres/2.png"
-                    class="d-block w-100"
-                    alt="2"
-                  />
-                </div>
-                <div class="carousel-item">
-                  <img
-                    src="/assets/img/portfolio/hres/3.png"
-                    class="d-block w-100"
-                    alt="3"
-                  />
-                </div>
-                <div class="carousel-item">
-                  <img
-                    src="/assets/img/portfolio/hres/4.png"
-                    class="d-block w-100"
-                    alt="4"
-                  />
-                </div>
-              </div>
-              <button
-                class="carousel-control-prev"
-                type="button"
-                data-bs-target="#carouselHres"
-                data-bs-slide="prev"
-              >
-                <span class="carousel-control-prev-icon"></span>
-              </button>
-              <button
-                class="carousel-control-next"
-                type="button"
-                data-bs-target="#carouselHres"
-                data-bs-slide="next"
-              >
-                <span class="carousel-control-next-icon"></span>
-              </button>
-            </div>
-            <div class="card-body">
-              <h5 class="card-title">HRES – HSSE Review Employee System</h5>
-              <p class="card-text">
-                Developed web-based application for HSSE review and evaluation for contractor employees
-                at PT. Kilang Pertamina Balikpapan
-              </p>
-
-              <div>
-                <span class="badge bg-red text-red-fg">Laravel</span>
-                <span class="badge bg-pink text-pink-fg">Livewire</span>
-                <span class="badge bg-indigo text-indigo-fg">Javascript</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- Experience timeline or accordion inserted here -->
-    <section id="experience" class="container-sm py-3">
-      <h2 class="text-center mb-4">Professional Experience</h2>
-      <div class="accordion" id="experienceAccordion" data-aos="fade-up">
-        <!-- CV. Prospetiva Karya -->
-        <div class="accordion-item">
-          <h2 class="accordion-header" id="exp1">
-            <button
-              class="accordion-button text-white"
-              type="button"
-              data-bs-toggle="collapse"
-              data-bs-target="#expCollapse1"
-              aria-expanded="true"
-              aria-controls="expCollapse1"
-            >
-              CV. Prospetiva Karya – Software Developer & IT Support (Aug 2024 –
-              Nov 2024)
-            </button>
-          </h2>
-          <div
-            id="expCollapse1"
-            class="accordion-collapse collapse show"
-            aria-labelledby="exp1"
-            data-bs-parent="#experienceAccordion"
-          >
-            <div class="accordion-body text-white-50">
-              <ul>
-                <li>
-                  Developed IoT-based access management system for PT. Pertamina
-                  Tasikmalaya.
-                </li>
-                <li>
-                  Setup server and netportfolio integration using static IP
-                  addressing.
-                </li>
-              </ul>
-              <p><strong>Tech Stack:</strong></p>
-              <span class="badge bg-secondary text-secondary-fg">Laravel</span>
-              <span class="badge bg-dark text-dark-fg">ESP32</span>
-              <span class="badge bg-pink text-pink-fg">Livewire</span>
-              <span class="badge bg-warning text-warning-fg"
-                >Netportfolioing</span
-              >
-            </div>
-          </div>
-        </div>
-
-        <!-- Humane Studio -->
-        <div class="accordion-item">
-          <h2 class="accordion-header" id="exp2">
-            <button
-              class="accordion-button collapsed text-white"
-              type="button"
-              data-bs-toggle="collapse"
-              data-bs-target="#expCollapse2"
-              aria-expanded="false"
-              aria-controls="expCollapse2"
-            >
-              Humane Studio – Web Developer (Sep 2023 – Oct 2024)
-            </button>
-          </h2>
-          <div
-            id="expCollapse2"
-            class="accordion-collapse collapse"
-            aria-labelledby="exp2"
-            data-bs-parent="#experienceAccordion"
-          >
-            <div class="accordion-body text-white-50">
-              <ul>
-                <li>
-                  Developed and maintained multiple client websites using
-                  WordPress.
-                </li>
-                <li>
-                  Translated Figma designs into responsive HTML/CSS layouts.
-                </li>
-                <li>
-                  Optimized website content structure, media, and performance
-                  for enhanced user experience and SEO.
-                </li>
-                <li>
-                  Performed regular maintenance and troubleshooting for existing
-                  websites.
-                </li>
-              </ul>
-              <p><strong>Tech Stack:</strong></p>
-              <span class="badge bg-yellow text-yellow-fg">PHP</span>
-              <span class="badge bg-blue text-blue-fg">WordPress</span>
-              <span class="badge bg-teal text-teal-fg">HTML</span>
-              <span class="badge bg-azure text-azure-fg">CSS</span>
-              <span class="badge bg-dark text-dark-fg">Figma</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- PT. 360 Teknologi Indonesia -->
-        <div class="accordion-item">
-          <h2 class="accordion-header" id="exp3">
-            <button
-              class="accordion-button collapsed text-white"
-              type="button"
-              data-bs-toggle="collapse"
-              data-bs-target="#expCollapse3"
-              aria-expanded="false"
-              aria-controls="expCollapse3"
-            >
-              PT. 360 Teknologi Indonesia – Software Developer (Nov 2023 – Apr
-              2024)
-            </button>
-          </h2>
-          <div
-            id="expCollapse3"
-            class="accordion-collapse collapse"
-            aria-labelledby="exp3"
-            data-bs-parent="#experienceAccordion"
-          >
-            <div class="accordion-body text-white-50">
-              <ul>
-                <li>
-                  Assisted client (PT. Indomarco Prismatama) in migrating
-                  desktop-based systems to web-based applications
-                </li>
-                <li>
-                  Migrated legacy VB.NET applications to Laravel web
-                  frameportfolio
-                </li>
-                <li>
-                  Translated and optimized SQL queries from OracleDB to MySQL
-                </li>
-                <li>
-                  Refactored backend logic and improved performance of
-                  Laravel-based systems
-                </li>
-              </ul>
-              <p><strong>Tech Stack:</strong></p>
-              <span class="badge bg-pink text-pink-fg">Laravel</span>
-              <span class="badge bg-indigo text-indigo-fg">VB.NET</span>
-              <span class="badge bg-azure text-azure-fg">MySQL</span>
-              <span class="badge bg-dark text-dark-fg">OracleDB</span>
-              <span class="badge bg-teal text-teal-fg">Query Optimization</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- CV. Cipta Artha -->
-        <div class="accordion-item">
-          <h2 class="accordion-header" id="exp4">
-            <button
-              class="accordion-button collapsed text-white"
-              type="button"
-              data-bs-toggle="collapse"
-              data-bs-target="#expCollapse4"
-              aria-expanded="false"
-              aria-controls="expCollapse4"
-            >
-              CV. Cipta Artha – Software Developer & IT Support (Jun 2021 – Mar
-              2023)
-            </button>
-          </h2>
-          <div
-            id="expCollapse4"
-            class="accordion-collapse collapse"
-            aria-labelledby="exp4"
-            data-bs-parent="#experienceAccordion"
-          >
-            <div class="accordion-body text-white-50">
-              <ul>
-                <li>
-                  Developed and maintained web-based applications for various
-                  clients.
-                </li>
-                <li>
-                  Integrated IoT devices with web applications for real-time
-                  monitoring and control.
-                </li>
-                <li>
-                  Provided IT support and system integration for clients in
-                  Bandung area.
-                </li>
-              </ul>
-              <p><strong>Tech Stack:</strong></p>
-              <span class="badge bg-pink text-pink-fg">Laravel</span>
-              <span class="badge bg-teal text-teal-fg">Arduino</span>
-              <span class="badge bg-dark text-dark-fg">ESP32</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- PT. Swamedia Informatika -->
-        <div class="accordion-item">
-          <h2 class="accordion-header" id="exp5">
-            <button
-              class="accordion-button collapsed text-white"
-              type="button"
-              data-bs-toggle="collapse"
-              data-bs-target="#expCollapse5"
-              aria-expanded="false"
-              aria-controls="expCollapse5"
-            >
-              PT. Swamedia Informatika – PHP Developer (Frontend) (Jun 2022 –
-              Sep 2022)
-            </button>
-          </h2>
-          <div
-            id="expCollapse5"
-            class="accordion-collapse collapse"
-            aria-labelledby="exp5"
-            data-bs-parent="#experienceAccordion"
-          >
-            <div class="accordion-body text-white-50">
-              <ul>
-                <li>
-                  Created & deployed frontend career module for HR management
-                  system in internal software of Swamedia.
-                </li>
-              </ul>
-              <p><strong>Tech Stack:</strong></p>
-              <span class="badge bg-secondary text-secondary-fg">PHP</span>
-              <span class="badge bg-info text-info-fg">Bootstrap</span>
-              <span class="badge bg-success text-success-fg">jQuery</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Groove Creative -->
-        <div class="accordion-item">
-          <h2 class="accordion-header" id="exp6">
-            <button
-              class="accordion-button collapsed text-white"
-              type="button"
-              data-bs-toggle="collapse"
-              data-bs-target="#expCollapse6"
-              aria-expanded="false"
-              aria-controls="expCollapse6"
-            >
-              Groove Creative – Web Developer (Dec 2020 – May 2021)
-            </button>
-          </h2>
-          <div
-            id="expCollapse6"
-            class="accordion-collapse collapse"
-            aria-labelledby="exp6"
-            data-bs-parent="#experienceAccordion"
-          >
-            <div class="accordion-body text-white-50">
-              <ul>
-                <li>
-                  Developed project management dashboard for Groove Creative
-                  clients.
-                </li>
-                <li>
-                  Implemented features for team collaboration, task tracking,
-                  and project budgeting.
-                </li>
-              </ul>
-              <p><strong>Tech Stack:</strong></p>
-              <span class="badge bg-secondary text-secondary-fg">Laravel</span>
-              <span class="badge bg-pink text-pink-fg">Livewire</span>
-              <span class="badge bg-warning text-warning-fg">Bootstrap</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <footer class="footer bg-black text-white border-top border-secondary pt-5">
-      <section id="contact-cta" class="py-5">
-        <div class="container-xl">
-          <div class="row align-items-center">
-            <div class="col-lg-7 px-4" data-aos="fade-up">
-              <h2 class="fw-bold display-5 mb-3">
-                Available for select<br />freelance opportunities
-              </h2>
-              <p class="fs-5 text-muted mb-4">
-                Have an exciting project you need help with?<br />
-                Send me an email or contact me via instant message.
-              </p>
-
-              <p class="fs-4 mb-4">
-                <a
-                  href="mailto:satria.bagus18@gmail.com"
-                  class="fw-bold text-decoration-none"
-                  style="color: #7dd3fc"
-                >
-                  satria.bagus18@gmail.com
-                </a>
-              </p>
-
-              <ul class="list-unstyled fs-5">
-                <li class="mb-2">
-                  <i class="ti ti-brand-linkedin me-2"></i>
-                  <a
-                    href="https://linkedin.com/in/satriabagus"
-                    target="_blank"
-                    class="text-white text-decoration-none"
-                    >LinkedIn</a
-                  >
-                </li>
-                <li class="mb-2">
-                  <i class="ti ti-brand-instagram me-2"></i>
-                  <a
-                    href="https://instagram.com/satriabagus_"
-                    target="_blank"
-                    class="text-white text-decoration-none"
-                    >Instagram</a
-                  >
-                </li>
-                <li class="mb-2">
-                  <i class="ti ti-brand-github me-2"></i>
-                  <a
-                    href="https://github.com/satriabagusi"
-                    target="_blank"
-                    class="text-white text-decoration-none"
-                    >GitHub</a
-                  >
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-    </footer>
-
-    <a
-      href="#hero"
-      class="btn btn-primary btn-icon position-fixed"
-      id="backToTopBtn"
-      style="bottom: 2rem; right: 2rem; z-index: 999"
-    >
-      <i class="ti ti-arrow-up"></i>
-    </a>
-
-    <script src="https://unpkg.com/@tabler/core@latest/dist/js/tabler.min.js"></script>
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <link rel="stylesheet" href="assets/css/site.css" />
     <script>
-      AOS.init();
-
-      // Split animation + fade on scroll
-      const hero = document.querySelector("#hero");
-      const splitLeft = hero.querySelector(".split-left");
-      const splitRight = hero.querySelector(".split-right");
-      const fadeEl = hero.querySelector(".scroll-fade-down");
-
-      window.addEventListener("scroll", () => {
-        const offset = window.scrollY;
-
-        // Hero Split Effect
-        splitLeft.style.transform = `translateX(-${offset * 0.6}px)`;
-        splitRight.style.transform = `translateX(${offset * 0.6}px)`;
-
-        // Fade-down effect
-        if (offset < 100) {
-          fadeEl.classList.add("visible");
-        } else {
-          fadeEl.classList.remove("visible");
-        }
-      });
-
-      // Trigger on load
-      window.dispatchEvent(new Event("scroll"));
-      const backToTopBtn = document.getElementById("backToTopBtn");
-
-      window.addEventListener("scroll", () => {
-        if (window.scrollY > 40) {
-          backToTopBtn.classList.add("show");
-        } else {
-          backToTopBtn.classList.remove("show");
-        }
-      });
-
-      const navbar = document.getElementById("mainNavbar");
-
-      window.addEventListener("scroll", () => {
-        const heroBottom = hero.offsetTop + hero.offsetHeight;
-        if (window.scrollY > heroBottom - 100) {
-          navbar.style.display = "block";
-          navbar.style.opacity = "1";
-        } else {
-          navbar.style.opacity = "0";
-          setTimeout(() => {
-            navbar.style.display = "none";
-          }, 50);
-        }
-      });
-
-      document.querySelectorAll(".accordion-collapse").forEach((el) => {
-        el.classList.add("collapse");
-      });
-      const canvas = document.getElementById("stars-canvas");
-      const ctx = canvas.getContext("2d");
-      let stars = [];
-
-      function resizeCanvas() {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-        createStars();
+      document.documentElement.classList.replace("no-js", "js");
+      document.documentElement.classList.add("motion-on");
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Satria Bagus Indrajati",
+        "jobTitle": "Full-stack Web Developer",
+        "url": "https://satriabagusi.github.io/",
+        "email": "satria.bagus18@gmail.com",
+        "telephone": "+62-859-7421-2652",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Indramayu",
+          "addressRegion": "Jawa Barat",
+          "addressCountry": "ID"
+        },
+        "sameAs": ["https://www.linkedin.com/in/satriabagus"],
+        "knowsAbout": ["Laravel", "React", "PHP", "MySQL", "IoT", "RFID", "Arduino"]
       }
+    </script>
+  </head>
+  <body>
+    <div id="app">
+      <a class="skip-link" href="#main" v-t="ui.a11y.skip">Lewati ke konten</a>
+      <header class="site-header" id="siteHeader">
+        <a
+          class="wordmark"
+          href="#hero"
+          aria-label="Satria Bagus Indrajati – home"
+          @click.prevent="goTo('#hero')"
+        >
+          <span class="wordmark__full">Satria Bagus</span>
+          <span class="wordmark__short">SBI</span>
+        </a>
+        <nav class="site-nav" :aria-label="ui.nav.label">
+          <a href="#work" @click.prevent="goTo('#work')" v-t="ui.nav.work">Karya</a>
+          <a href="#record" @click.prevent="goTo('#record')" v-t="ui.nav.record">Pengalaman</a>
+          <a href="#contact" @click.prevent="goTo('#contact')" v-t="ui.nav.contact">Kontak</a>
+        </nav>
+        <div class="lang" role="group" aria-label="Bahasa / Language">
+          <button type="button" data-lang="id" @click="setLang('id')" :aria-pressed="lang === 'id'" aria-pressed="true">ID</button>
+          <button type="button" data-lang="en" @click="setLang('en')" :aria-pressed="lang === 'en'" aria-pressed="false">EN</button>
+        </div>
+      </header>
 
-      function createStars() {
-        stars = [];
-        for (let i = 0; i < 120; i++) {
-          stars.push({
-            x: Math.random() * canvas.width,
-            y: Math.random() * canvas.height,
-            r: Math.random() * 1.2,
-            dx: (Math.random() - 0.5) * 0.2,
-            dy: (Math.random() - 0.5) * 0.2,
-          });
+      <main id="main">
+        <section class="hero" id="hero" aria-labelledby="hero-name">
+          <div class="hero__top">
+            <h1 class="hero__name" id="hero-name" v-reveal="'up'">Satria Bagus<br />Indrajati</h1>
+            <p class="hero__role" v-reveal="{ variant: 'up', delay: 1 }" v-t="ui.hero.role">
+              Full-stack developer · Laravel / React / IoT
+            </p>
+          </div>
+
+          <div class="hero__bottom">
+            <div class="hero__lead" v-reveal="{ variant: 'up', delay: 2 }">
+              <p class="lead" v-t="ui.hero.lead">
+                Saya bikin sistem web buat rumah sakit, kilang, dan ritel – dari
+                dashboard Laravel sampai perangkat RFID dan printer thermal.
+              </p>
+              <div class="actions">
+                <a class="btn" href="#work" @click.prevent="goTo('#work')" v-t="ui.hero.cta">Lihat karya</a>
+                <a
+                  class="text-link"
+                  href="assets/pdf/CV_Satria_Bagus_Indrajati.pdf"
+                  download
+                  v-t="ui.hero.cv"
+                  >Unduh CV (PDF)</a
+                >
+              </div>
+            </div>
+            <div class="hero__aside" v-reveal="{ variant: 'right', delay: 3 }">
+              <p class="hero__meta" v-t="ui.hero.meta">
+                Indramayu, Jawa Barat · Lagi terbuka buat full-time &amp; freelance
+              </p>
+              <a class="scroll-cue" href="#work" @click.prevent="goTo('#work')">
+                <span v-t="ui.hero.scroll">Scroll</span>
+                <svg viewBox="0 0 20 28" aria-hidden="true">
+                  <path d="M10 2v22M3 17l7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.5" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section class="section work" id="work" aria-labelledby="work-title">
+          <div class="section-head">
+            <h2 id="work-title" v-reveal="'left'" v-t="ui.work.title">Yang saya bikin</h2>
+            <p class="section-intro" v-reveal="{ variant: 'up', delay: 1 }" v-t="ui.work.intro">
+              Empat sistem yang paling nunjukin cara saya kerja. Sistem privat dan
+              arsip ada di bagian Pengalaman.
+            </p>
+          </div>
+
+          <div class="cases">
+            <article
+              v-for="(project, index) in projectList"
+              :key="project.id"
+              class="case"
+              :class="{ 'case--tinted': project.tint }"
+            >
+              <header class="case__head" v-reveal="'up'">
+                <h3 class="case__title" v-t="project.title"></h3>
+                <p class="case__meta" v-t="project.meta"></p>
+              </header>
+              <div class="case__body">
+                <div class="case__text" v-reveal="index % 2 === 0 ? 'left' : 'right'">
+                  <p v-t="project.body"></p>
+                  <a
+                    v-if="project.link"
+                    class="case__link"
+                    :href="project.link"
+                    target="_blank"
+                    rel="noopener"
+                    v-t="project.link"
+                  ></a>
+                </div>
+                <figure class="case__media" v-reveal="index % 2 === 0 ? 'right' : 'left'">
+                  <div class="case__media-frame">
+                    <img
+                      :src="project.image"
+                      :width="project.width"
+                      :height="project.height"
+                      loading="lazy"
+                      :alt="project.alt"
+                    />
+                  </div>
+                  <figcaption v-t="project.caption"></figcaption>
+                </figure>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section record-section" id="record" aria-labelledby="record-title">
+          <div class="section-head">
+            <h2 id="record-title" v-reveal="'right'" v-t="ui.proof.title">Pengalaman</h2>
+            <p class="section-intro" v-reveal="{ variant: 'up', delay: 1 }" v-t="ui.proof.intro">
+              Sudah kerja di rumah sakit, kilang, dan ritel. Yang privat ditandai.
+            </p>
+          </div>
+
+          <div class="table-wrap" v-reveal="'up'">
+            <table class="track-table">
+              <caption class="sr-only" v-t="ui.proof.caption">Riwayat peran dan fokus</caption>
+              <thead>
+                <tr>
+                  <th scope="col" v-t="ui.proof.year">Tahun</th>
+                  <th scope="col" v-t="ui.proof.role">Peran &amp; tempat kerja</th>
+                  <th scope="col" v-t="ui.proof.focus">Fokus</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="(row, index) in trackRows" :key="index" v-reveal="{ variant: 'fade', delay: index }">
+                  <td>
+                    <span class="cell-label" v-t="ui.proof.year">Tahun</span>
+                    <span v-t="row.year"></span>
+                  </td>
+                  <td>
+                    <span class="cell-label" v-t="ui.proof.role">Peran &amp; tempat kerja</span>
+                    <strong v-t="row.role"></strong> · {{ row.org }}
+                  </td>
+                  <td>
+                    <span class="cell-label" v-t="ui.proof.focus">Fokus</span>
+                    <span v-t="row.focus"></span><template v-if="row.note">, {{ row.note }}</template>
+                    <span v-if="row.tag" class="tag" v-t="row.tag"></span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="section about" id="about" aria-labelledby="about-title">
+          <div class="about__grid">
+            <div class="about__intro" v-reveal="'left'">
+              <h2 id="about-title" v-t="ui.about.title">Tentang</h2>
+              <p class="about__text" v-t="ui.about.text">
+                Saya full-stack developer yang tinggal di Indramayu. Empat tahun
+                terakhir bikin sistem buat rumah sakit, kilang, dan ritel – dari
+                backend Laravel sampai perangkat RFID dan printer thermal. Saya suka
+                sistem yang alurnya jelas dan dipakai orang tiap hari.
+              </p>
+              <p class="about__text">
+                <a
+                  class="about__link"
+                  href="#contact"
+                  @click.prevent="goTo('#contact')"
+                  v-t="ui.about.link"
+                  >Lagi terbuka buat posisi full-time dan proyek freelance.</a
+                >
+              </p>
+            </div>
+            <div class="stack" id="stack" v-reveal="{ variant: 'right', delay: 1 }">
+              <h3 v-t="ui.about.stackTitle">Perangkat</h3>
+              <ul class="stack-list">
+                <li v-for="(item, index) in stackItems" :key="index">
+                  <span v-t="item.label"></span><span v-t="item.tools"></span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="cta" id="contact" aria-labelledby="contact-title">
+          <p class="cta__note" v-reveal="'up'" v-t="ui.cta.note">
+            Punya sistem yang mau dibangun atau dirawat? Saya balas dalam satu hari
+            kerja.
+          </p>
+          <svg class="cta__arrow" viewBox="0 0 48 48" aria-hidden="true" v-reveal="'scale'">
+            <path d="M8 40L40 8M18 8h22v22" fill="none" stroke="currentColor" stroke-width="3" />
+          </svg>
+          <h2 class="cta__word" id="contact-title" v-reveal="{ variant: 'up', delay: 2 }">
+            <a href="mailto:satria.bagus18@gmail.com?subject=Proyek%20baru" v-t="ui.cta.word">Kontak</a>
+          </h2>
+        </section>
+
+        <footer class="footer">
+          <div class="footer__top">
+            <h2 class="footer__invite" v-reveal="'left'" v-t="ui.footer.invite">
+              Yuk, bangun sistem berikutnya.
+            </h2>
+            <a
+              class="btn"
+              href="mailto:satria.bagus18@gmail.com?subject=Proyek%20baru"
+              v-reveal="{ variant: 'up', delay: 1 }"
+              v-t="ui.footer.emailBtn"
+              >Kirim email</a
+            >
+            <ul class="footer__links" v-reveal="{ variant: 'right', delay: 2 }">
+              <li><a href="mailto:satria.bagus18@gmail.com">satria.bagus18@gmail.com</a></li>
+              <li><a href="https://wa.me/6285974212652" target="_blank" rel="noopener">WhatsApp</a></li>
+              <li><a href="https://www.linkedin.com/in/satriabagus" target="_blank" rel="noopener">LinkedIn</a></li>
+              <li><a href="assets/pdf/CV_Satria_Bagus_Indrajati.pdf" download v-t="ui.footer.cv">CV (PDF)</a></li>
+            </ul>
+          </div>
+          <div class="footer__legal" v-reveal="'fade'">
+            <span>© 2026 Satria Bagus Indrajati · Indramayu, Indonesia</span>
+          </div>
+          <p class="footer__name" aria-hidden="true">Satria Bagus Indrajati</p>
+        </footer>
+      </main>
+    </div>
+
+    <noscript>
+      <p class="noscript-note">Aktifkan JavaScript untuk melihat daftar proyek dan animasi scroll.</p>
+    </noscript>
+
+    <script src="assets/vendor/vue.global.prod.js"></script>
+    <script src="assets/vendor/lenis.min.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script>
+      window.setTimeout(function () {
+        if (!window.__portfolioMounted) {
+          document.documentElement.classList.add("no-vue");
         }
-      }
-
-      function drawStars() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        ctx.fillStyle = "white";
-        stars.forEach((star) => {
-          ctx.beginPath();
-          ctx.arc(star.x, star.y, star.r, 0, 2 * Math.PI);
-          ctx.fill();
-          star.x += star.dx;
-          star.y += star.dy;
-
-          // wrap around edges
-          if (star.x < 0 || star.x > canvas.width) star.dx *= -1;
-          if (star.y < 0 || star.y > canvas.height) star.dy *= -1;
-        });
-        requestAnimationFrame(drawStars);
-      }
-
-      window.addEventListener("resize", resizeCanvas);
-      resizeCanvas();
-      drawStars();
-
-      const container = document.getElementById("space-flock");
-
-      function spawnSpaceship() {
-        const img = document.createElement("img");
-        img.src = "/assets/img/spaceship.png"; // Ganti dengan file milikmu
-        img.classList.add("spaceship");
-
-        // Posisi awal acak
-        const startX = Math.random() * window.innerWidth;
-        const startY = Math.random() * window.innerHeight;
-        img.style.left = `${startX}px`;
-        img.style.top = `${startY}px`;
-
-        // Arah acak (X dan Y bisa negatif atau positif)
-        const dirX = (Math.random() - 0.5) * 2000;
-        const dirY = (Math.random() - 0.5) * 1000;
-
-        // Tambahkan ke DOM
-        container.appendChild(img);
-
-        // Trigger animasi gerak
-        setTimeout(() => {
-          img.style.transform = `translate(${dirX}px, ${dirY}px) rotate(${
-            Math.random() * 360
-          }deg)`;
-        }, 100); // beri delay kecil agar transition bekerja
-
-        // Hapus setelah selesai
-        setTimeout(() => {
-          container.removeChild(img);
-        }, 6000); // waktu animasi + extra
-      }
-
-      // Muncul pesawat tiap 3-5 detik (acak)
-      setInterval(() => {
-        spawnSpaceship();
-      }, Math.random() * 2000 + 3000); // antara 3-5 detik
-
-      // Jalankan awal
-      spawnSpaceship();
+      }, 1500);
     </script>
   </body>
 </html>
