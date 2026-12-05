@@ -18,7 +18,10 @@
     <meta property="og:url" content="https://satriabagusi.github.io/" />
     <meta property="og:image" content="https://satriabagusi.github.io/assets/img/portfolio/snapblink/dashboard-1440.png" />
     <meta name="theme-color" content="#0a0c0b" />
-    <link rel="icon" href="assets/img/logo.png" type="image/png" />
+    <link rel="icon" href="assets/img/wordmark-s.svg" type="image/svg+xml" />
+    <link rel="icon" href="assets/img/wordmark-s-32.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="assets/img/wordmark-s-16.png" type="image/png" sizes="16x16" />
+    <link rel="apple-touch-icon" href="assets/img/wordmark-s-180.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -60,8 +63,15 @@
           aria-label="Satria Bagus Indrajati – home"
           @click.prevent="goTo('#hero')"
         >
+          <img
+            class="wordmark__mark"
+            src="assets/img/wordmark-s.svg"
+            width="22"
+            height="22"
+            alt=""
+            aria-hidden="true"
+          />
           <span class="wordmark__full">Satria Bagus</span>
-          <span class="wordmark__short">SBI</span>
         </a>
         <nav class="site-nav" :aria-label="ui.nav.label">
           <a href="#work" @click.prevent="goTo('#work')" v-t="ui.nav.work">Work</a>

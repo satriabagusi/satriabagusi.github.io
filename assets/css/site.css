@@ -202,10 +202,14 @@ p {
   min-height: 44px;
   display: inline-flex;
   align-items: center;
+  gap: 10px;
 }
 
-.wordmark__short {
-  display: none;
+.wordmark__mark {
+  display: block;
+  width: 22px;
+  height: 22px;
+  flex: none;
 }
 
 .site-nav {
@@ -992,10 +996,6 @@ html.no-vue [v-reveal] {
 
   .wordmark__full {
     display: none;
-  }
-
-  .wordmark__short {
-    display: inline;
   }
 
   .hero {
