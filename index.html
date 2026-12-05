@@ -1,19 +1,19 @@
 <!DOCTYPE html>
-<html lang="id" class="no-js">
+<html lang="en" class="no-js">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Satria Bagus Indrajati – Full-stack Developer</title>
     <meta
       name="description"
-      content="Portofolio Satria Bagus Indrajati. Full-stack developer yang bikin sistem Laravel, React, dan IoT buat rumah sakit, kilang, dan ritel."
+      content="Portfolio of Satria Bagus Indrajati, a full-stack developer making Laravel, React, and IoT systems for hospitals, refineries, and retail."
     />
     <link rel="canonical" href="https://satriabagusi.github.io/" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Satria Bagus Indrajati – Full-stack Developer" />
     <meta
       property="og:description"
-      content="Sistem web buat rumah sakit, kilang, dan ritel. Laravel, React, dan integrasi IoT."
+      content="Web systems for hospitals, refineries, and retail. Laravel, React, and IoT integration."
     />
     <meta property="og:url" content="https://satriabagusi.github.io/" />
     <meta property="og:image" content="https://satriabagusi.github.io/assets/img/portfolio/snapblink/dashboard-1440.png" />
@@ -52,7 +52,7 @@
   </head>
   <body>
     <div id="app">
-      <a class="skip-link" href="#main" v-t="ui.a11y.skip">Lewati ke konten</a>
+      <a class="skip-link" href="#main" v-t="ui.a11y.skip">Skip to content</a>
       <header class="site-header" id="siteHeader">
         <a
           class="wordmark"
@@ -64,13 +64,13 @@
           <span class="wordmark__short">SBI</span>
         </a>
         <nav class="site-nav" :aria-label="ui.nav.label">
-          <a href="#work" @click.prevent="goTo('#work')" v-t="ui.nav.work">Karya</a>
-          <a href="#record" @click.prevent="goTo('#record')" v-t="ui.nav.record">Pengalaman</a>
-          <a href="#contact" @click.prevent="goTo('#contact')" v-t="ui.nav.contact">Kontak</a>
+          <a href="#work" @click.prevent="goTo('#work')" v-t="ui.nav.work">Work</a>
+          <a href="#record" @click.prevent="goTo('#record')" v-t="ui.nav.record">Experience</a>
+          <a href="#contact" @click.prevent="goTo('#contact')" v-t="ui.nav.contact">Contact</a>
         </nav>
         <div class="lang" role="group" aria-label="Bahasa / Language">
-          <button type="button" data-lang="id" @click="setLang('id')" :aria-pressed="lang === 'id'" aria-pressed="true">ID</button>
-          <button type="button" data-lang="en" @click="setLang('en')" :aria-pressed="lang === 'en'" aria-pressed="false">EN</button>
+          <button type="button" data-lang="id" @click="setLang('id')" :aria-pressed="lang === 'id'" aria-pressed="false">ID</button>
+          <button type="button" data-lang="en" @click="setLang('en')" :aria-pressed="lang === 'en'" aria-pressed="true">EN</button>
         </div>
       </header>
 
@@ -86,23 +86,23 @@
           <div class="hero__bottom">
             <div class="hero__lead" v-reveal="{ variant: 'up', delay: 2 }">
               <p class="lead" v-t="ui.hero.lead">
-                Saya bikin sistem web buat rumah sakit, kilang, dan ritel – dari
-                dashboard Laravel sampai perangkat RFID dan printer thermal.
+                I make web systems for hospitals, refineries, and retail – from
+                Laravel dashboards to RFID devices and thermal printers.
               </p>
               <div class="actions">
-                <a class="btn" href="#work" @click.prevent="goTo('#work')" v-t="ui.hero.cta">Lihat karya</a>
+                <a class="btn" href="#work" @click.prevent="goTo('#work')" v-t="ui.hero.cta">See my work</a>
                 <a
                   class="text-link"
                   href="assets/pdf/CV_Satria_Bagus_Indrajati.pdf"
                   download
                   v-t="ui.hero.cv"
-                  >Unduh CV (PDF)</a
+                  >Download CV (PDF)</a
                 >
               </div>
             </div>
             <div class="hero__aside" v-reveal="{ variant: 'right', delay: 3 }">
               <p class="hero__meta" v-t="ui.hero.meta">
-                Indramayu, Jawa Barat · Lagi terbuka buat full-time &amp; freelance
+                Indramayu, West Java · Open for full-time &amp; freelance
               </p>
               <a class="scroll-cue" href="#work" @click.prevent="goTo('#work')">
                 <span v-t="ui.hero.scroll">Scroll</span>
@@ -116,10 +116,10 @@
 
         <section class="section work" id="work" aria-labelledby="work-title">
           <div class="section-head">
-            <h2 id="work-title" v-reveal="'left'" v-t="ui.work.title">Yang saya bikin</h2>
+            <h2 id="work-title" v-reveal="'left'" v-t="ui.work.title">Made by me</h2>
             <p class="section-intro" v-reveal="{ variant: 'up', delay: 1 }" v-t="ui.work.intro">
-              Empat sistem yang paling nunjukin cara saya kerja. Sistem privat dan
-              arsip ada di bagian Pengalaman.
+              Four systems that show how I work. Private and archived stuff is in
+              the Experience section.
             </p>
           </div>
 
@@ -165,34 +165,34 @@
 
         <section class="section record-section" id="record" aria-labelledby="record-title">
           <div class="section-head">
-            <h2 id="record-title" v-reveal="'right'" v-t="ui.proof.title">Pengalaman</h2>
+            <h2 id="record-title" v-reveal="'right'" v-t="ui.proof.title">Experience</h2>
             <p class="section-intro" v-reveal="{ variant: 'up', delay: 1 }" v-t="ui.proof.intro">
-              Sudah kerja di rumah sakit, kilang, dan ritel. Yang privat ditandai.
+              I've worked across hospitals, refineries, and retail. Private stuff is marked.
             </p>
           </div>
 
           <div class="table-wrap" v-reveal="'up'">
             <table class="track-table">
-              <caption class="sr-only" v-t="ui.proof.caption">Riwayat peran dan fokus</caption>
+              <caption class="sr-only" v-t="ui.proof.caption">History of roles and focus</caption>
               <thead>
                 <tr>
-                  <th scope="col" v-t="ui.proof.year">Tahun</th>
-                  <th scope="col" v-t="ui.proof.role">Peran &amp; tempat kerja</th>
-                  <th scope="col" v-t="ui.proof.focus">Fokus</th>
+                  <th scope="col" v-t="ui.proof.year">Year</th>
+                  <th scope="col" v-t="ui.proof.role">Role &amp; workplace</th>
+                  <th scope="col" v-t="ui.proof.focus">Focus</th>
                 </tr>
               </thead>
               <tbody>
                 <tr v-for="(row, index) in trackRows" :key="index" v-reveal="{ variant: 'fade', delay: index }">
                   <td>
-                    <span class="cell-label" v-t="ui.proof.year">Tahun</span>
+                    <span class="cell-label" v-t="ui.proof.year">Year</span>
                     <span v-t="row.year"></span>
                   </td>
                   <td>
-                    <span class="cell-label" v-t="ui.proof.role">Peran &amp; tempat kerja</span>
+                    <span class="cell-label" v-t="ui.proof.role">Role &amp; workplace</span>
                     <strong v-t="row.role"></strong> · {{ row.org }}
                   </td>
                   <td>
-                    <span class="cell-label" v-t="ui.proof.focus">Fokus</span>
+                    <span class="cell-label" v-t="ui.proof.focus">Focus</span>
                     <span v-t="row.focus"></span><template v-if="row.note">, {{ row.note }}</template>
                     <span v-if="row.tag" class="tag" v-t="row.tag"></span>
                   </td>
@@ -205,12 +205,12 @@
         <section class="section about" id="about" aria-labelledby="about-title">
           <div class="about__grid">
             <div class="about__intro" v-reveal="'left'">
-              <h2 id="about-title" v-t="ui.about.title">Tentang</h2>
+              <h2 id="about-title" v-t="ui.about.title">A bit about me</h2>
               <p class="about__text" v-t="ui.about.text">
-                Saya full-stack developer yang tinggal di Indramayu. Empat tahun
-                terakhir bikin sistem buat rumah sakit, kilang, dan ritel – dari
-                backend Laravel sampai perangkat RFID dan printer thermal. Saya suka
-                sistem yang alurnya jelas dan dipakai orang tiap hari.
+                I'm a full-stack developer based in Indramayu. For the last four
+                years I've been building systems for hospitals, refineries, and
+                retail – from Laravel backends to RFID devices and thermal printers.
+                I like systems with clear flows that people actually use every day.
               </p>
               <p class="about__text">
                 <a
@@ -218,12 +218,12 @@
                   href="#contact"
                   @click.prevent="goTo('#contact')"
                   v-t="ui.about.link"
-                  >Lagi terbuka buat posisi full-time dan proyek freelance.</a
+                  >Open for full-time roles and freelance projects.</a
                 >
               </p>
             </div>
             <div class="stack" id="stack" v-reveal="{ variant: 'right', delay: 1 }">
-              <h3 v-t="ui.about.stackTitle">Perangkat</h3>
+              <h3 v-t="ui.about.stackTitle">Stack</h3>
               <ul class="stack-list">
                 <li v-for="(item, index) in stackItems" :key="index">
                   <span v-t="item.label"></span><span v-t="item.tools"></span>
@@ -235,28 +235,28 @@
 
         <section class="cta" id="contact" aria-labelledby="contact-title">
           <p class="cta__note" v-reveal="'up'" v-t="ui.cta.note">
-            Punya sistem yang mau dibangun atau dirawat? Saya balas dalam satu hari
-            kerja.
+            Got a system that needs building or fixing? I reply within one working
+            day.
           </p>
           <svg class="cta__arrow" viewBox="0 0 48 48" aria-hidden="true" v-reveal="'scale'">
             <path d="M8 40L40 8M18 8h22v22" fill="none" stroke="currentColor" stroke-width="3" />
           </svg>
           <h2 class="cta__word" id="contact-title" v-reveal="{ variant: 'up', delay: 2 }">
-            <a href="mailto:satria.bagus18@gmail.com?subject=Proyek%20baru" v-t="ui.cta.word">Kontak</a>
+            <a href="mailto:satria.bagus18@gmail.com?subject=Proyek%20baru" v-t="ui.cta.word">Contact</a>
           </h2>
         </section>
 
         <footer class="footer">
           <div class="footer__top">
             <h2 class="footer__invite" v-reveal="'left'" v-t="ui.footer.invite">
-              Yuk, bangun sistem berikutnya.
+              Let's build the next one.
             </h2>
             <a
               class="btn"
               href="mailto:satria.bagus18@gmail.com?subject=Proyek%20baru"
               v-reveal="{ variant: 'up', delay: 1 }"
               v-t="ui.footer.emailBtn"
-              >Kirim email</a
+              >Send email</a
             >
             <ul class="footer__links" v-reveal="{ variant: 'right', delay: 2 }">
               <li><a href="mailto:satria.bagus18@gmail.com">satria.bagus18@gmail.com</a></li>

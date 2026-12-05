@@ -290,9 +290,9 @@ const metaDescription = document.querySelector('meta[name="description"]');
 
 function readStoredLanguage() {
   try {
-    return localStorage.getItem("sbi-lang") === "en" ? "en" : "id";
+    return localStorage.getItem("sbi-lang") === "id" ? "id" : "en";
   } catch (error) {
-    return "id";
+    return "en";
   }
 }
 
